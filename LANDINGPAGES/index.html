@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEX-VEKTOR: Gesetze in Sekunden recherchiert, mit Quelle</title>
+<meta name="description" content="LEX-VEKTOR ist eine Recherchehilfe für deutsches und EU-Recht: Fragen in normalen Worten, Antworten mit verlinkten Normen. Anwendungsfälle für HR, Buchhaltung und KI-Compliance.">
+<meta name="robots" content="noindex, nofollow"><!-- Entwurf: vor Go-live entfernen -->
+<meta name="theme-color" content="#050510">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#050510;--bg2:#0a0a1a;--card:#0e0e22;--line:rgba(96,165,250,.18);--blue:#3b82f6;--blue2:#60a5fa;--em:#10b981;--em2:#34d399;--tx:#f1f5f9;--tx2:#cbd5e1;--mut:#94a3b8;--amber:#fbbf24;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--tx2);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 80% -10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(16,185,129,.08),transparent 60%)}
+h1,h2,h3,.brand{font-family:Orbitron,"Segoe UI",system-ui,sans-serif;color:var(--tx);letter-spacing:.01em;line-height:1.2}
+h1{font-size:clamp(1.85rem,4.2vw,3.1rem);margin:.4em 0 .5em;font-weight:800}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6em;font-weight:700}
+h3{font-size:1.08rem;margin:0 0 .5em;font-weight:700}
+p{margin:0 0 1em}a{color:var(--blue2)}a:hover{color:#93c5fd}
+strong{color:var(--tx)}
+:focus-visible{outline:3px solid var(--em2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--em);color:#04120d;padding:.6em 1em;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(5,5,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--tx);white-space:nowrap}
+.brand span{color:var(--blue2)}.brand small{font-family:Inter,sans-serif;font-weight:500;color:var(--mut);font-size:.72rem;margin-left:.5em;letter-spacing:0}
+nav.main{margin-left:auto;display:flex;gap:20px;align-items:center}
+nav.main a{color:var(--tx2);text-decoration:none;font-size:.93rem}nav.main a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.8em 1.25em;border-radius:10px;font-weight:700;text-decoration:none;font-size:1rem;line-height:1.2;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:linear-gradient(135deg,#2563eb,var(--blue));color:#fff!important;box-shadow:0 8px 24px rgba(59,130,246,.28)}
+.btn-p:hover{background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.btn-s{border-color:var(--blue);color:var(--blue2)!important;background:transparent}
+.btn-s:hover{background:rgba(59,130,246,.12)}
+.btn-sm{padding:.55em .95em;font-size:.9rem}
+section{padding:72px 0}
+.hero{padding:64px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--em2)}
+.lead{font-size:1.15rem;color:var(--tx2);max-width:40em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:1.6em 0 1em}
+.note{font-size:.86rem;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:.45em;font-size:.82rem;padding:.35em .75em;border-radius:999px;border:1px solid var(--line);background:rgba(59,130,246,.08);color:var(--tx2)}
+.chip.em{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.08);color:#a7f3d0}
+.answer{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.answer .q{font-size:.95rem;color:var(--tx);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.answer .q b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.answer .meta{color:var(--em2);font-size:.86rem;font-weight:600;margin-bottom:12px}
+.answer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.answer li{font-size:.92rem;border-left:3px solid var(--blue);padding:2px 0 2px 12px}
+.norm{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#bfdbfe;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.3);border-radius:6px;padding:.08em .45em;margin-right:.35em;white-space:nowrap}
+.alt{background:var(--bg2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
+.story .when{font-family:Orbitron,sans-serif;color:var(--blue2);font-size:.9rem;margin-bottom:.5em}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.qs li i{color:var(--blue2);margin-right:.5em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.col{border-radius:var(--r);padding:26px;border:1px solid}
+.col.old{background:rgba(251,191,36,.04);border-color:rgba(251,191,36,.22)}
+.col.new{background:rgba(16,185,129,.05);border-color:rgba(16,185,129,.3)}
+.col h3 i{margin-right:.4em}.col.old h3{color:#fde68a}.col.new h3{color:#a7f3d0}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.col li{display:flex;gap:.7em}.col li i{margin-top:.35em;flex:none}
+.col.old li i{color:var(--amber)}.col.new li i{color:var(--em2)}
+.video{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}
+.vbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.fact .norm{margin-bottom:.8em;font-size:.85rem}
+.fact p{margin:0;font-size:.97rem}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;align-content:start}
+.form label{display:block;font-size:.85rem;color:var(--tx2);margin-bottom:6px}
+.form input{width:100%;background:#060614;border:1px solid rgba(148,163,184,.35);border-radius:8px;color:var(--tx);font:inherit;padding:.55em .7em}
+.result{border-radius:var(--r);padding:24px 26px;border:1px solid rgba(16,185,129,.35);background:linear-gradient(160deg,rgba(16,185,129,.1),rgba(59,130,246,.06))}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#04120d;background:var(--amber);border-radius:6px;padding:.25em .6em;margin-bottom:.8em}
+.big{font-family:Orbitron,sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--em2);font-weight:800;line-height:1.1;margin:.2em 0 .3em}
+.rows{display:grid;gap:6px;font-size:.95rem;margin:.6em 0 1em}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(148,163,184,.2);padding-bottom:4px}
+.rows b{color:var(--tx);font-weight:600;white-space:nowrap}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.box.warn{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.04)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:Orbitron,sans-serif;font-weight:800;color:var(--bg);background:var(--blue2);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+.cta{text-align:center;background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(16,185,129,.1));border:1px solid var(--line);border-radius:20px;padding:44px 26px}
+.cta .ctas{justify-content:center}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--tx);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue2);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details>div{padding:0 20px 16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-decoration:none;color:var(--tx2);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue2);transform:translateY(-2px);color:var(--tx2)}
+.card .ic{font-size:1.5rem;color:var(--blue2);margin-bottom:12px}
+.card .go{margin-top:auto;color:var(--blue2);font-weight:700;padding-top:10px}
+footer{border-top:1px solid var(--line);padding:36px 0 44px;font-size:.88rem;color:var(--mut);background:var(--bg2)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer a{color:var(--tx2)}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer h3{font-size:.85rem;color:var(--tx);margin-bottom:.7em}
+.muted{color:var(--mut)}
+.center{text-align:center}.mx{max-width:760px;margin-left:auto;margin-right:auto}
+@media (max-width:960px){
+ .hero .grid,.scen,.video,.calc,.own{grid-template-columns:1fr;gap:28px}
+ .facts,.steps,.cards{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr}
+ nav.main a:not(.btn){display:none}
+}
+@media (max-width:640px){
+ body{font-size:16px}section{padding:52px 0}.hero{padding:36px 0 40px}
+ .vs{grid-template-columns:1fr}.form{grid-template-columns:1fr}
+ .brand small{display:none}.ctas .btn{width:100%;justify-content:center}
+ .col,.story,.box,.result{padding:20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="LEX-VEKTOR – Übersicht">LEX<span>-</span>VEKTOR<small>by Domvs Avrea</small></a>
+<nav class="main" aria-label="Hauptnavigation"><a href="#anwendungen">Anwendungsfälle</a><a href="#faq">FAQ</a>
+<a class="btn btn-p btn-sm" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Erstgespräch <span class="sr">buchen</span></a></nav>
+</div></header>
+<main id="inhalt">
+<section class="hero"><div class="wrap center mx">
+<span class="eyebrow"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Recherchehilfe für Gesetze</span>
+<h1>Die richtige Norm in Sekunden statt Suche über Stunden.</h1>
+<p class="lead mx">Sie stellen eine Frage in normalen Worten. LEX-VEKTOR durchsucht die einschlägigen deutschen und EU-Gesetze und antwortet mit Kurzantwort, Rechtsgrundlagen, Ausnahmen und offenen Punkten. Jedes Zitat ist verlinkt, damit Sie es prüfen können.</p>
+<div class="ctas" style="justify-content:center">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch</a>
+<a class="btn btn-s" href="#anwendungen"><i class="fa-solid fa-play" aria-hidden="true"></i> Anwendungsfälle mit Demo</a>
+</div>
+<span class="chip em"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung</span>
+</div></section>
+<section id="anwendungen" class="alt"><div class="wrap">
+<h2 class="center">Drei Anwendungsfälle, jeweils mit echtem Demo-Video</h2>
+<div class="cards"><a class="card" href="hr.html"><i class="fa-solid fa-users ic" aria-hidden="true"></i><h3>HR &amp; Arbeitsrecht</h3><p>Kündigung, Mutterschutz, Arbeitszeit, Urlaub. Demo: Darf einer schwangeren Mitarbeiterin in der Probezeit gekündigt werden?</p><span class="norm" style="align-self:flex-start">§ 17 MuSchG</span><span class="go">Anwendungsfall ansehen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="card" href="steuer.html"><i class="fa-solid fa-file-invoice ic" aria-hidden="true"></i><h3>Buchhaltung &amp; Steuer</h3><p>E-Rechnung, Aufbewahrung, GoBD. Demo: Wie lange und in welcher Form müssen ZUGFeRD-Rechnungen aufbewahrt werden?</p><span class="norm" style="align-self:flex-start">§ 14b UStG · GoBD</span><span class="go">Anwendungsfall ansehen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="card" href="ki-compliance.html"><i class="fa-solid fa-microchip ic" aria-hidden="true"></i><h3>KI-Compliance</h3><p>AI Act und DSGVO. Demo: Ist ein KI-Tool zur Vorsortierung von Bewerbungen immer ein Hochrisiko-System?</p><span class="norm" style="align-self:flex-start">Anhang III · Art. 6 · Art. 26 AI Act</span><span class="go">Anwendungsfall ansehen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></div>
+</div></section>
+<section><div class="wrap own">
+<div><span class="eyebrow"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Auch mit Ihren eigenen Dokumenten</span>
+<h2>Gesetz plus Ihre internen Regeln</h2>
+<p>Betriebsvereinbarungen, Verfahrensdokumentation, KI-Richtlinie: In einem Projekt werden Ihre Dokumente zusammen mit den Gesetzen durchsuchbar. Die Antwort zeigt dann, was das Gesetz verlangt und was bei Ihnen geregelt ist, jeweils mit Fundstelle.</p>
+<p class="muted">Gesetzesstand der Demo: amtliche Quellen bis 30.11.2026.</p></div>
+<div class="box warn"><h3><i class="fa-solid fa-shield-halved" aria-hidden="true" style="color:var(--amber);margin-right:.4em"></i>Ehrlich zum Datenschutz</h3>
+<p>Die öffentliche Demo nutzt aktuell einen Vermittlungsserver in den USA und ist <strong>nicht für personenbezogene oder vertrauliche Daten</strong> gedacht.</p>
+<p style="margin:0">Für Kundenprojekte ist als Zielarchitektur ein Betrieb auf <strong>EU-Servern</strong> vorgesehen.</p></div>
+</div></section>
+<section id="kontakt" class="alt"><div class="wrap">
+<h2 class="center">So kommen Sie zu Ihrer eigenen Gesetzes-Recherche</h2>
+<div class="steps">
+<div class="step"><h3>Erstgespräch</h3><p style="margin:0">Kostenlos und unverbindlich: Wir schauen, welche Fragen bei Ihnen regelmäßig anfallen und ob sich der Einsatz lohnt.</p></div>
+<div class="step"><h3>Umfang festlegen</h3><p style="margin:0">Welche Gesetze, welche internen Dokumente, wer nutzt es? Danach erhalten Sie ein Festpreis-Angebot.</p></div>
+<div class="step"><h3>Pilot mit Ihren Dokumenten</h3><p style="margin:0">Sie testen mit echten Fragen aus Ihrem Alltag und entscheiden dann über den weiteren Einsatz.</p></div>
+</div>
+<div class="cta" style="margin-top:36px">
+<h2>Lohnt sich das für Ihr Team?</h2>
+<p class="mx">Finden Sie es in einem kostenlosen Erstgespräch heraus, oder beantworten Sie vorab ein paar kurze Fragen.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch buchen</a>
+<a class="btn btn-s" href="../FUNNEL/index.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Kurz-Fragebogen ausfüllen</a>
+</div>
+<p class="note" style="margin:0">Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung.</p>
+</div></div></section>
+<section id="faq"><div class="wrap mx faq"><h2 class="center">Häufige Fragen</h2>
+<details><summary>Was passiert mit unseren Daten?</summary><div><p>Gesetzestexte und Suchindex stecken in der Anwendung selbst, die Suche nach passenden Normen läuft lokal im Browser. An das Sprachmodell gehen nur Ihre Frage und eine begrenzte Auswahl gefundener Normtexte (höchstens 20 pro Anfrage). Ein eingebautes Datenfluss-Panel zeigt jeden ausgehenden Request mit Inhalt und Größe.</p><p><strong>Wichtig:</strong> Die hier gezeigte Demo läuft derzeit über einen Vermittlungsserver in den USA. Geben Sie dort deshalb keine personenbezogenen oder vertraulichen Daten ein. Für Kundenprojekte ist als Zielarchitektur ein Betrieb auf Servern in der EU vorgesehen; die konkrete Konfiguration für Ihre Daten legen wir im Projekt gemeinsam mit Ihnen bzw. Ihrem Datenschutzbeauftragten fest.</p></div></details>
+<details><summary>Was kostet das?</summary><div><p>Das Erstgespräch ist kostenlos und unverbindlich. Für ein Projekt mit Ihren eigenen Dokumenten erhalten Sie anschließend ein Festpreis-Angebot, das sich nach Umfang und Dokumentenmenge richtet. Die laufenden KI-Kosten pro Frage liegen nach unserer Schätzung im Cent-Bereich, abhängig vom gewählten Modell.</p></div></details>
+<details><summary>Wie genau sind die Antworten?</summary><div><p>Die Antwort stützt sich auf die gefundenen Normtexte, jedes Zitat ist verlinkt und zeigt den Wortlaut. Trotzdem kann ein Sprachmodell eine Norm falsch einordnen oder etwas übersehen; das haben wir in eigenen Tests auch beobachtet. Prüfen Sie deshalb vor jeder Entscheidung die verlinkte Fundstelle, besonders bei Fristen, Stichtagen und Übergangsregeln. Kommentarliteratur und Rechtsprechung sind in den gezeigten Paketen nicht enthalten.</p><p>Gesetzesstand der Demo: amtliche Quellen bis 30.11.2026.</p></div></details>
+<details><summary>Ersetzt LEX-VEKTOR die Rechts- oder Steuerberatung?</summary><div><p>Nein. LEX-VEKTOR ist eine <strong>Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung</strong>. Es hilft Ihnen, die einschlägige Norm schneller zu finden und Fragen an Ihre Anwältin, Ihren Anwalt oder Ihr Steuerbüro gezielter zu stellen. Die verbindliche Einschätzung im Einzelfall bleibt bei den dafür zugelassenen Berufen.</p></div></details>
+<details><summary>Können wir eigene Dokumente einbinden?</summary><div><p>Ja, das ist der eigentliche Projektkern: Ihre internen Regelungen werden zusammen mit den Gesetzen durchsuchbar. Welche Formate und Ablageorte sinnvoll sind, klären wir im Erstgespräch.</p></div></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><p class="brand" style="margin:0 0 .6em">LEX<span>-</span>VEKTOR</p>
+<p>Ein Angebot der Domvs Avrea O.P.N GmbH, Düsseldorf.</p>
+<p>LEX-VEKTOR ist eine Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung im Einzelfall.</p>
+<p class="muted">Alle Zeit- und Kostenangaben auf dieser Seite sind Schätzungen bzw. Beispielrechnungen, sofern nicht als gemessen gekennzeichnet.</p></div>
+<div><h3>Anwendungsfälle</h3><ul>
+<li><a href="hr.html">HR &amp; Arbeitsrecht</a></li><li><a href="steuer.html">Buchhaltung &amp; Steuer</a></li><li><a href="ki-compliance.html">KI-Compliance</a></li><li><a href="index.html">Übersicht</a></li></ul></div>
+<div><h3>Rechtliches &amp; Kontakt</h3><ul>
+<!-- TODO: Impressum-/Datenschutz-URL vor Go-live verifizieren -->
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Impressum</a></li>
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Datenschutz</a></li>
+<li><a href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Kostenloses Erstgespräch buchen</a></li>
+<li><a href="../FUNNEL/index.html">Kurz-Fragebogen</a></li></ul>
+<p style="margin-top:1em">© 2026 Domvs Avrea O.P.N GmbH</p></div>
+</div></footer>
+</body>
+</html>

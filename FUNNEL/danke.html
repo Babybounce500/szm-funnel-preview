@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danke, Ihr Termin ist gebucht | Domvs Avrea KI-Recherche</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050510">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+@font-face{font-family:"Orbitron";src:local("Orbitron"),local("Orbitron Bold");font-display:swap}
+@font-face{font-family:"Inter";src:local("Inter"),local("Inter Regular");font-display:swap}
+:root{
+  --bg:#050510;--bg2:#0a0a1a;--card:#0e1328;--card2:#111a33;
+  --blue:#3b82f6;--blue2:#60a5fa;--blue-btn:#2563eb;--em:#10b981;--em2:#34d399;
+  --tx:#f1f5f9;--tx2:#cbd5e1;--mut:#94a3b8;--line:rgba(96,165,250,.2);
+  --r:14px;
+  --fh:"Orbitron","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fb:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--fb);font-size:17px;line-height:1.65;color:var(--tx2);background:linear-gradient(180deg,var(--bg2),var(--bg) 40%);-webkit-font-smoothing:antialiased}
+a{color:var(--blue2)}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--fh);color:var(--tx);line-height:1.25;letter-spacing:.02em;margin:0 0 .6em}
+h1{font-size:clamp(1.5rem,5vw,2.4rem)}
+h2{font-size:clamp(1.2rem,3.4vw,1.6rem)}
+h3{font-size:1rem}
+p{margin:0 0 1em}
+video{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{border-bottom:1px solid var(--line);background:rgba(5,5,16,.9)}
+.top .wrap{display:flex;align-items:center;height:60px}
+.brand{font-family:var(--fh);font-weight:800;color:var(--tx);text-decoration:none;font-size:.92rem;letter-spacing:.08em;display:flex;gap:10px;align-items:center}
+.brand i{color:var(--em)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:.8em}
+.muted{color:var(--mut);font-size:.92rem}
+.hero{padding:48px 0 24px;text-align:center}
+.badge{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.5);color:var(--em2);font-size:1.9rem}
+.hero p{max-width:680px;margin-left:auto;margin-right:auto}
+section{padding:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media(min-width:820px){.timeline{grid-template-columns:repeat(3,1fr)}}
+.timeline li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.n{font-family:var(--fh);font-size:.8rem;color:var(--em2);letter-spacing:.1em;font-weight:700;display:block;margin-bottom:6px}
+.prep{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.prep li{counter-increment:p;position:relative;padding:16px 16px 16px 62px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.prep li::before{content:counter(p);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--blue-btn);color:#fff;font-family:var(--fh);font-weight:700}
+.prep strong{color:var(--tx)}
+.vids{display:grid;gap:18px}
+@media(min-width:820px){.vids{grid-template-columns:repeat(3,1fr)}}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.vid video{width:100%;aspect-ratio:16/9;background:#000}
+.vid .b{padding:14px 16px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.1);color:var(--em2);margin:0 6px 6px 0}
+.chip.gray{border-color:rgba(148,163,184,.4);background:rgba(148,163,184,.1);color:var(--tx2)}
+.notice{display:flex;gap:12px;align-items:flex-start;background:rgba(59,130,246,.07);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.9rem}
+.notice i{color:var(--blue2);margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px;min-height:46px;border:1px solid var(--line);color:var(--tx)}
+.btn:hover{border-color:var(--blue2);color:var(--tx)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.86rem;color:var(--mut);margin-top:30px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--tx2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><a class="brand" href="index.html"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> DOMVS AVREA</a></div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="badge" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+    <span class="eyebrow">Termin gebucht</span>
+    <h1>Danke! Wir sprechen uns bald.</h1>
+    <p>Sie erhalten eine Bestätigung mit dem Termin und dem Link zum Video-Call per E-Mail von Calendly. Bitte prüfen Sie auch Ihren Spam-Ordner.</p>
+  </div>
+
+  <section aria-labelledby="h-next">
+    <div class="wrap">
+      <h2 id="h-next">Was jetzt passiert</h2>
+      <ol class="timeline">
+        <li><span class="n">JETZT</span><h3>Bestätigung</h3><p style="margin:0">Calendly schickt Ihnen Termin und Kalendereintrag. Verschieben oder absagen können Sie über den Link in dieser E-Mail.</p></li>
+        <li><span class="n">VOR DEM TERMIN</span><h3>Vorbereitung</h3><p style="margin:0">Daniel Gereci sieht sich Ihre Angaben aus dem Fragebogen an und bereitet passende Beispiele vor.</p></li>
+        <li><span class="n">IM GESPRÄCH</span><h3>Live statt Folien</h3><p style="margin:0">Wir gehen 2–3 Ihrer echten Fragen durch, Sie sehen den Agenten live und bekommen eine ehrliche Einschätzung, ob und wie es sich lohnt.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-prep">
+    <div class="wrap">
+      <h2 id="h-prep">Bitte bereiten Sie diese 3 Dinge vor</h2>
+      <ol class="prep">
+        <li><strong>3–5 typische Fragen</strong>, die in Ihrem Team immer wieder recherchiert werden. Gern ganz konkret formuliert, so wie sie im Alltag gestellt werden.</li>
+        <li><strong>Eine Übersicht der Dokumente</strong>, in denen die Antworten stehen (z. B. Handbuch, Richtlinien, Betriebsvereinbarungen) und grob, wie viele es sind. Bitte keine vertraulichen oder personenbezogenen Inhalte schicken; eine Liste genügt.</li>
+        <li><strong>Ihren Rahmen:</strong> Wer entscheidet mit, bis wann soll eine Lösung stehen, und was kostet die Suche Sie heute ungefähr an Zeit (eine grobe Schätzung reicht)?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-vids">
+    <div class="wrap">
+      <h2 id="h-vids">Bis dahin: weitere Demo-Läufe ansehen</h2>
+      <p>Aufgezeichnete Läufe des Prototyps LEX-VEKTOR auf amtlichen Gesetzestexten, jeweils ca. 1 Minute.</p>
+      <div class="vids">
+        <article class="vid">
+          <video controls preload="none" playsinline poster="img/poster-steuer-erechnung.jpg" aria-label="Demo Steuer: Aufbewahrung von E-Rechnungen">
+            <source src="../DEMO-VIDEOS/LEX-VEKTOR-Demo-steuer-erechnung.mp4" type="video/mp4">
+          </video>
+          <div class="b">
+            <h3>Steuer: E-Rechnung im ZUGFeRD-Format</h3>
+            <span class="chip">Antwort in 13 s</span><span class="chip gray">13 Normen geprüft</span>
+            <p class="muted" style="margin:6px 0 0">Wie lange und in welcher Form müssen E-Rechnungen aufbewahrt werden? Fundstellen u. a. § 14b UStG, § 147 AO, GoBD.</p>
+          </div>
+        </article>
+        <article class="vid">
+          <video controls preload="none" playsinline poster="img/poster-ki-compliance.jpg" aria-label="Demo KI-Compliance: Bewerbungen mit KI vorsortieren">
+            <source src="../DEMO-VIDEOS/LEX-VEKTOR-Demo-ki-compliance.mp4" type="video/mp4">
+          </video>
+          <div class="b">
+            <h3>KI-Compliance: Bewerbungen mit KI vorsortieren</h3>
+            <span class="chip">Antwort in 27 s</span><span class="chip gray">18 Normen geprüft</span>
+            <p class="muted" style="margin:6px 0 0">Immer Hochrisiko oder gibt es Ausnahmen, welche Betreiberpflichten gelten und ab wann? Fundstellen u. a. Anhang III Nr. 4, Art. 6 Abs. 3, Art. 26 und Art. 113 AI Act.</p>
+          </div>
+        </article>
+        <article class="vid">
+          <video controls preload="none" playsinline poster="img/poster-kirche-caritas.jpg" aria-label="Demo kirchlicher Datenschutz: KI-Chatbot in einer Beratungsstelle">
+            <source src="../DEMO-VIDEOS/LEX-VEKTOR-Demo-kirche-caritas.mp4" type="video/mp4">
+          </video>
+          <div class="b">
+            <h3>Sozialwirtschaft: KI-Chatbot im kirchlichen Datenschutz</h3>
+            <span class="chip">Antwort in 28 s</span><span class="chip gray">37 Normen geprüft</span>
+            <p class="muted" style="margin:6px 0 0">Was gilt nach KDG für einen Chatbot mit Klientendaten? Nicht-kommerzielle Showcase-Demo.</p>
+          </div>
+        </article>
+      </div>
+      <div class="notice" style="margin-top:20px">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <p style="margin:0">Die Demos zeigen eine Recherchehilfe. Sie ersetzt keine Rechts- oder Steuerberatung; Ergebnisse bitte immer an der verlinkten Norm prüfen.</p>
+      </div>
+      <p style="margin-top:22px"><a class="btn" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Zur Startseite</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Domvs Avrea O.P.N GmbH, Düsseldorf · Ansprechpartner: Daniel Gereci</div>
+    <nav aria-label="Rechtliches">
+      <a href="https://domusaurea.replit.app/impressum" rel="noopener">Impressum</a>
+      <a href="https://domusaurea.replit.app/datenschutz" rel="noopener">Datenschutz</a>
+      <a href="https://domusaurea.replit.app/agb" rel="noopener">AGB</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

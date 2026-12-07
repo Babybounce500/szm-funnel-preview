@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEX-VEKTOR für KI-Compliance: AI Act und DSGVO schnell recherchiert</title>
+<meta name="description" content="Sie setzen KI im Unternehmen ein? LEX-VEKTOR recherchiert, was AI Act und DSGVO verlangen, mit verlinkten Artikeln. Recherchehilfe, keine Rechtsberatung.">
+<meta name="robots" content="noindex, nofollow"><!-- Entwurf: vor Go-live entfernen -->
+<meta name="theme-color" content="#050510">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#050510;--bg2:#0a0a1a;--card:#0e0e22;--line:rgba(96,165,250,.18);--blue:#3b82f6;--blue2:#60a5fa;--em:#10b981;--em2:#34d399;--tx:#f1f5f9;--tx2:#cbd5e1;--mut:#94a3b8;--amber:#fbbf24;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--tx2);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 80% -10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(16,185,129,.08),transparent 60%)}
+h1,h2,h3,.brand{font-family:Orbitron,"Segoe UI",system-ui,sans-serif;color:var(--tx);letter-spacing:.01em;line-height:1.2}
+h1{font-size:clamp(1.85rem,4.2vw,3.1rem);margin:.4em 0 .5em;font-weight:800}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6em;font-weight:700}
+h3{font-size:1.08rem;margin:0 0 .5em;font-weight:700}
+p{margin:0 0 1em}a{color:var(--blue2)}a:hover{color:#93c5fd}
+strong{color:var(--tx)}
+:focus-visible{outline:3px solid var(--em2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--em);color:#04120d;padding:.6em 1em;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(5,5,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--tx);white-space:nowrap}
+.brand span{color:var(--blue2)}.brand small{font-family:Inter,sans-serif;font-weight:500;color:var(--mut);font-size:.72rem;margin-left:.5em;letter-spacing:0}
+nav.main{margin-left:auto;display:flex;gap:20px;align-items:center}
+nav.main a{color:var(--tx2);text-decoration:none;font-size:.93rem}nav.main a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.8em 1.25em;border-radius:10px;font-weight:700;text-decoration:none;font-size:1rem;line-height:1.2;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:linear-gradient(135deg,#2563eb,var(--blue));color:#fff!important;box-shadow:0 8px 24px rgba(59,130,246,.28)}
+.btn-p:hover{background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.btn-s{border-color:var(--blue);color:var(--blue2)!important;background:transparent}
+.btn-s:hover{background:rgba(59,130,246,.12)}
+.btn-sm{padding:.55em .95em;font-size:.9rem}
+section{padding:72px 0}
+.hero{padding:64px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--em2)}
+.lead{font-size:1.15rem;color:var(--tx2);max-width:40em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:1.6em 0 1em}
+.note{font-size:.86rem;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:.45em;font-size:.82rem;padding:.35em .75em;border-radius:999px;border:1px solid var(--line);background:rgba(59,130,246,.08);color:var(--tx2)}
+.chip.em{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.08);color:#a7f3d0}
+.answer{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.answer .q{font-size:.95rem;color:var(--tx);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.answer .q b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.answer .meta{color:var(--em2);font-size:.86rem;font-weight:600;margin-bottom:12px}
+.answer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.answer li{font-size:.92rem;border-left:3px solid var(--blue);padding:2px 0 2px 12px}
+.norm{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#bfdbfe;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.3);border-radius:6px;padding:.08em .45em;margin-right:.35em;white-space:nowrap}
+.alt{background:var(--bg2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
+.story .when{font-family:Orbitron,sans-serif;color:var(--blue2);font-size:.9rem;margin-bottom:.5em}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.qs li i{color:var(--blue2);margin-right:.5em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.col{border-radius:var(--r);padding:26px;border:1px solid}
+.col.old{background:rgba(251,191,36,.04);border-color:rgba(251,191,36,.22)}
+.col.new{background:rgba(16,185,129,.05);border-color:rgba(16,185,129,.3)}
+.col h3 i{margin-right:.4em}.col.old h3{color:#fde68a}.col.new h3{color:#a7f3d0}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.col li{display:flex;gap:.7em}.col li i{margin-top:.35em;flex:none}
+.col.old li i{color:var(--amber)}.col.new li i{color:var(--em2)}
+.video{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}
+.vbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.fact .norm{margin-bottom:.8em;font-size:.85rem}
+.fact p{margin:0;font-size:.97rem}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;align-content:start}
+.form label{display:block;font-size:.85rem;color:var(--tx2);margin-bottom:6px}
+.form input{width:100%;background:#060614;border:1px solid rgba(148,163,184,.35);border-radius:8px;color:var(--tx);font:inherit;padding:.55em .7em}
+.result{border-radius:var(--r);padding:24px 26px;border:1px solid rgba(16,185,129,.35);background:linear-gradient(160deg,rgba(16,185,129,.1),rgba(59,130,246,.06))}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#04120d;background:var(--amber);border-radius:6px;padding:.25em .6em;margin-bottom:.8em}
+.big{font-family:Orbitron,sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--em2);font-weight:800;line-height:1.1;margin:.2em 0 .3em}
+.rows{display:grid;gap:6px;font-size:.95rem;margin:.6em 0 1em}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(148,163,184,.2);padding-bottom:4px}
+.rows b{color:var(--tx);font-weight:600;white-space:nowrap}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.box.warn{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.04)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:Orbitron,sans-serif;font-weight:800;color:var(--bg);background:var(--blue2);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+.cta{text-align:center;background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(16,185,129,.1));border:1px solid var(--line);border-radius:20px;padding:44px 26px}
+.cta .ctas{justify-content:center}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--tx);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue2);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details>div{padding:0 20px 16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-decoration:none;color:var(--tx2);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue2);transform:translateY(-2px);color:var(--tx2)}
+.card .ic{font-size:1.5rem;color:var(--blue2);margin-bottom:12px}
+.card .go{margin-top:auto;color:var(--blue2);font-weight:700;padding-top:10px}
+footer{border-top:1px solid var(--line);padding:36px 0 44px;font-size:.88rem;color:var(--mut);background:var(--bg2)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer a{color:var(--tx2)}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer h3{font-size:.85rem;color:var(--tx);margin-bottom:.7em}
+.muted{color:var(--mut)}
+.center{text-align:center}.mx{max-width:760px;margin-left:auto;margin-right:auto}
+@media (max-width:960px){
+ .hero .grid,.scen,.video,.calc,.own{grid-template-columns:1fr;gap:28px}
+ .facts,.steps,.cards{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr}
+ nav.main a:not(.btn){display:none}
+}
+@media (max-width:640px){
+ body{font-size:16px}section{padding:52px 0}.hero{padding:36px 0 40px}
+ .vs{grid-template-columns:1fr}.form{grid-template-columns:1fr}
+ .brand small{display:none}.ctas .btn{width:100%;justify-content:center}
+ .col,.story,.box,.result{padding:20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="LEX-VEKTOR – Übersicht">LEX<span>-</span>VEKTOR<small>by Domvs Avrea</small></a>
+<nav class="main" aria-label="Hauptnavigation"><a href="#szenario">Szenario</a><a href="#demo">Demo</a><a href="#nutzen">Nutzen</a><a href="#faq">FAQ</a>
+<a class="btn btn-p btn-sm" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Erstgespräch <span class="sr">buchen</span></a></nav>
+</div></header>
+<main id="inhalt">
+<section class="hero"><div class="wrap grid">
+<div>
+<span class="eyebrow"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Für Unternehmen, die KI einsetzen</span>
+<h1>KI-Tool im Einsatz? Was AI Act und DSGVO verlangen, in Sekunden recherchiert.</h1>
+<p class="lead">Bevor ein neues KI-Tool live geht, kommt die Frage: Dürfen wir das, und was müssen wir selbst tun? LEX-VEKTOR durchsucht AI Act, Anhänge, Erwägungsgründe und DSGVO und liefert die Pflichten mit verlinktem Artikel.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch</a>
+<a class="btn btn-s" href="#demo"><i class="fa-solid fa-play" aria-hidden="true"></i> Demo ansehen (ca. 1 Min.)</a>
+</div>
+<span class="chip em"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung</span>
+</div>
+<aside class="answer" aria-label="Auszug aus der Demo-Antwort">
+<div class="q"><b>Frage aus der Demo</b>„Wir wollen Bewerbungen mit einem KI-Tool vorsortieren lassen. Ist das immer ein Hochrisiko-System oder gibt es Ausnahmen, welche Pflichten haben wir als Betreiber und ab wann gilt das?“</div>
+<div class="meta"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Antwort in 27 s · 18 Normen geprüft · alle Fundstellen verlinkt</div>
+<ul><li><span class="norm">Anhang III Nr. 4</span>Bewerber-Screening ist grundsätzlich Hochrisiko-KI</li><li><span class="norm">Art. 6 Abs. 3</span>Enge Ausnahmen, nie bei Profiling</li><li><span class="norm">Art. 113</span>Pflichten für Anhang III ab 2. Dezember 2027</li></ul>
+</aside>
+</div></section>
+
+<section id="szenario" class="alt"><div class="wrap scen">
+<div><span class="eyebrow"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Das Alltags-Szenario</span>
+<h2>Ein KI-Tool soll eingeführt werden</h2>
+<div class="story"><p class="when">Donnerstag, 14:00 Uhr</p><p>Die Personalabteilung möchte Bewerbungen von einem KI-Tool vorsortieren lassen. Der Anbieter ist ausgewählt, der Vertrag liegt zur Unterschrift bereit.</p><p>Die Geschäftsführung fragt: Ist das ein Hochrisiko-System? Und was müssen <strong>wir</strong> als Betreiber tun, nicht der Anbieter?</p><p style="margin:0">Ohne Antwort bleibt die Entscheidung liegen.</p></div></div>
+<div><h3 style="margin-top:2.4em">Typische Fragen beim KI-Einsatz</h3><ul class="qs"><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Müssen wir Mitarbeitende im Umgang mit KI schulen?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Dürfen Kundendaten in einen KI-Chatbot eingegeben werden?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Wann müssen KI-generierte Texte oder Bilder gekennzeichnet werden?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Brauchen wir für unseren Chatbot eine Datenschutz-Folgenabschätzung?</li></ul>
+<p class="note" style="margin-top:12px">Beispielfragen zur Orientierung, nicht Teil des Demo-Videos. Das KI-Recht-Paket umfasst 17 Regelwerke mit 1.404 Normen, u. a. den AI Act (konsolidiert) mit Anhängen und Erwägungsgründen, DSGVO, EU-Grundrechtecharta und die KI-Konvention des Europarats. Dazu gibt es ein Paket „Datenschutz &amp; KI“ (DSGVO, BDSG, TDDDG, NIS2, Data Act, CRA u. a.).</p></div>
+</div></section>
+
+<section id="vergleich"><div class="wrap">
+<h2 class="center">Bisher vs. mit LEX-VEKTOR</h2>
+<div class="vs">
+<div class="col old"><h3><i class="fa-solid fa-book" aria-hidden="true"></i>Bisher</h3><ul><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>AI Act mit Anhängen und Erwägungsgründen plus DSGVO durcharbeiten: hunderte Seiten</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Unklar, welche Pflichten den Anbieter treffen und welche Sie als Betreiber</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Externe Erstprüfung schon für jede neue Tool-Idee</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Entscheidungen bleiben liegen, während das Projektteam wartet</span></li></ul></div>
+<div class="col new"><h3><i class="fa-solid fa-bolt" aria-hidden="true"></i>Mit LEX-VEKTOR</h3><ul><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Frage zum konkreten Vorhaben in normalen Worten stellen</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Im Demo-Lauf lag die Antwort nach rund 27 Sekunden vor</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Einstufung, Ausnahmen, Betreiberpflichten und Geltungsbeginn, jeweils mit Artikel</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Offene Punkte wie Anbieter vs. Betreiber oder Datenschutz-Folgenabschätzung werden ausdrücklich benannt</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Gut vorbereitet ins Gespräch mit Datenschutzbeauftragten und Rechtsberatung</span></li></ul></div>
+</div>
+<p class="note center" style="margin-top:14px">Zeitangaben zur bisherigen Recherche sind Schätzungen. Die Antwortzeit stammt aus dem Demo-Lauf und kann je nach Frage abweichen.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap video">
+<div><div class="vbox"><video controls preload="metadata" playsinline poster="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYxLjE5LjEwMAD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xACrAAEBAAMBAQEBAAAAAAAAAAAAAQUGBwQDAggBAQEBAQEBAQAAAAAAAAAAAAABAgMEBQYQAQACAQMCBAQCBwUGAwcFAQABAgMSEQQhBUEGMRNhcVEigTJCFKFSsZEjcxY1NLKichViM8HCU5Kz0iTwgkNj4TbRw3RUEQEAAgEEAAQFAwMEAwEBAAAAAQIRMSEDElFBEwRxYSIUMqGBkbHRQsHwUuFyYjPCBf/AABEIAhwDwAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AOCgOqAAAAAAAAAAAAAAAAAAAAAACoqgAooAgqKAAooAiiKoKigAKKAIKigAKigKAAKACgKAAigKKAIAKKAAqKoAAoAiiKoKigAKigAKgooAAAggCgCCAAIqIoCAAIIAAioigAIAAiogACoAgACoAggACKgPOA4OgAAAAAAAAAAAAAAAAAAAAAAqKoAAoCoKigAKKAIKiqCoAoCigCCooACooigAKKACgKAAgqKoKiiACiiKAqAKAooiiCoKKACiKqCoAoigAAAAAgKgAAgACKIAAIgACiAgAgAACKiACCgCACCgCCAAIqIPOA4ugAAAAAAAAAAAAAAAAAAAAAAqCigAoCoKigAKKAIKiqAAKAAoKgqAKAoKiiACiiKCiKoACAAKAooAgqCigAKgCgKiiKAqAKAoogCiAiiCiiAKIAogigACAgAgAAAIKAIIAAAggAqAIAACKgoCIAACKiDzgOLoAAAAAAAAAAAAAAAAAAAAAAAKKIoCoqoAAoACoqoKgooAKIoCoKKAIoAACooCgqAKACgKAAgqAKqCigCCoKKAAqAKAoogIoACoAogoogCiAKIAqAgAACAAAogIAACAAAgIAogIAAAIKAICAACAAIPOA4ugAAAAAAAAAAAAAAAAAAAAAAAAqKoACKAoKigKgooAiiKoKgCgAoiqgqAKAoKgIoCgqAKqAKAoACCoKKqAKIogAooigAAogCiKoAAAAogCiAKgAAAAgKIIAAAIAAACIAAogIAAAIKAICAAACAIAArzgOLYAAAAAAAAAAAAAAAAAAAAAAAAAooACoqoAAoAKIqgqCooAKIoCoKKAIoigAKgqAKAoKgCqgCgKAAgqAKIqiiAKIqoKgCiAKIAoigogCiAKIAogACAogCiAKgAAgKIIoCAqAgAAAgoAgIAAACAgAAAiK+ADk2AAAAAAAAAAAAAAAAAAAAAAAAAAKgooAKIqoKgCgKKIogqCigAoigKgqKACiKAAqCoAoCgqAKACiKoACAACoAoiqCoAogIoCgAgAKAAAAAAACAAoCCKqAACAqAgAAACgIAAgIAAICoCAAACIoAD4AOTYAAAAAAAAAAAAAAAAAAAAAAAAAAAAqKoAKigAKgCgKKIogqCigAoigKgooAgqAKAoACKIoACgqAKIoKIKKAAAAAIAAogCiCiiAKIoAICiAKIAoggAAAAACgAAgACIKgAAAAiAAAAKICAAAgCviA5NAAAAAAAAAAAAAAAAAAAAAAAAAAAAACiiKAqAigKCoAoCiiKIKgooAKIoACiiAKAIogCgKCoCKIAoCiiAKIAqoAogooigAAAAACAAAAAAAAoAACAogCoCAIAogAAAIIKgAACgggqAAIAACgIg+QDm0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKKIoCoKigAKgCgAoiqgqAKIqgqAKIoCoKKIogqAKIoACgAIogCiKoAAAAogCiAKIoAAAAAAAAAICiAKIAAAAAAgKIIAAAAoCIKgAAgKgCgIgqAAAD5AObQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACiKoAKKIogqAKAAqCigCCoKKIoCoAoACoKKICKACiAKIqgAAAAAIogCiAKIKKIAogCiAKIAogCiCCiAAAAAoAACAoggAACAKgCgCAgAAAIAACD5gMNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACoKKACiCooAKIAoCiiAigAogooigKgCiAKACiCiiAiiKCiAKIAogCiAKIKKIoACAAAAoCAKIIKIAogCiAAICiAKICgAAggogACAogAAgCAAAr8AMKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKgooigKgIoiqAAKIoANinh4Y7TXlbW92c0031fbp/3W61m2flGf2Zm3XHznDXhs/ZuFg5n6z70TPtY4tX+p7cb7/pW2naPj4MXpwV5mm1N8PubTWmTX9vp9uSI+757dW+k9a2zERacR/vDPeMzG+2v/W7GDcu8du4vbsdYpF7Xy3tNZm06aY4/RmNutmtW4uSvHpyJ0aL2mkfdE23j619Ygvx2pMxOsRmcbxCVvF4iYzidMvErdeF2vjczDw8sRfacmSnJ+/wpWZ3j91ie38bj8zuMYZi3s2nJtGr7tMRM1+5r0rfTp9WIj5/9M+pX6tfp1/34sAMx3HDhw8n28Va1r6fbmjN+lMdbREaZ+tfBtXce0cPg8fLn05LdMdcddc9L2jra87enwWOK09tPo1/voepWOuv1af7y56No7NxuJzclsObFebRW2SL1yTWNq7fbp0/t3Y3Bgx87m48OKtsNMlojaba5rER1neYjf4dGek4rOYntOI8ctd4zMTmMRn5Y/nLEq3Hk9v4luPy8nHjLS3EyaLa7aoyR6b+kaZ38Ifvs/bOPzePkyZMd8lq5a0iK5NH2ztvPp4erfo2m0V23jMb+H7MerWK9pztONP+2ljIc7FiwcrNjw2m1KXmImfX4x8dvTdjnCYxMx4O0TmMqAigAKIKKIAogCiAKAIAAAAAACAqiAKIAqAAAAAgCAKgAAACAKgIAAAgAAKAiAAD8gMqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKgooigKgIoiqDNYe55cPH/AFb28GTHqm22THq+6fH80MKNVtNdJwzNYtrGWV4fPy8H3PbrjtGWum0ZK6omvy3h8qcqcfJjkVx4YmLaopFP6cTHptXf8fX1Y8XtbERnTT5J1jfbXVmuR3PkcrFbFl0Wick5d9M6q2n1is79I+DDAk2m28zlYrEaREMvxe5cjiYcuHHNdOXffeN5jeNpms79J2ebicrJws1c2LTqrvtqjeOsbenR4Re1tt5+nT5J1jfaN9fm93I5M8nJ7k48OOfH2qaItO++9us7yy2TvfLzVy1vGG1ctIpauidvtjpMfd0t8Wti97RnEzGdfmnSs4200ZHh8zLwck5MWnVNZp90bxtb18YeTHkvivXJS01tWd4mPWJfITM7b6bx8paxH86/Bm+T3Xk8rHbHb2qVvbVk9umj3LfW87zvL8cbuXI4mKcWLRETkrk3mu9tVfTad/T6ww413vnPac+LPSuMYjD2cnkX5Wa+a8Vi153nRG0b/LeXkQYmctaKICqAAAAACiAKIAogCiAKIAogCiAKgAAAAAAgKIAqAAAgAACAoAAAgIAAAAgCoCCAIoAAAAAAAAAAAAAAAAMhwuJk5/Ix8fHNa2yTMRNt4r0jfrtEz4M73Hy9y+2YPfy3w2rqiu1LWmd7fOsR+1qKzMZxsxNqxMRneWpDcOB5b5vcePXkUthpS0zFfcm0TO3jtFZ6bvPfseenPx8D3cFst66ulr6a9Jna06N95iPovS2InE76J3rmY7Rt+jVxtncfL/K7Zg9/LfDauqK7Um0zvPzrDU0mJrtMYai0WjMTmAb72Xy5HdOPOfJnnHXVNaxWsTMzX1md+mzWe58C3beVfj2tF9O0xaOm9bRvG8eE/VeloiJ8pZi9ZtNYneGIAYdAAAG+YvKfOy46ZIy8ba9YtG9r77Wjfr9jUVm2kZYtetPymIaGN9v5R7hWN4vx7z9IvaJ/2qxDTeTxc3DyTiz47Y7x4T9PrE+kx8YJraNYmEryUv8AjaJeQBl0AAAAAAAdOjyjvx9f6z/W0atOn+n6b7b77/DdqKzbRyvyU48dpxnRzEfrTMztETM77bR1/g++Xj5sEVnLjvj17zXXWa7xHr0nqy6Zh5h0bg+V45XFpmvyJpbJXVWtaxNYifTVO+8/g0DPitgy5MVtt8dprO3pvE7NzWYjdypy0vMxWczGuz4iDLsogCgAojK9v4GXuOacWK1K2is23vMxG0fKJVmZisZmcRDFjef7q83/AM3j/wDqv/7jGcvsPO4lJvNa5KV6zbHOraPrMTEW2+OzXWfBwjn4p2i9Zn4/3ayr28TiZebmrhxRva3jPpER6zM/SHQ6eUsen7+TfV/y0jT+2dyImTk5+Pi2tbE+G8/6OXjoXA8uYeXx65bZ8tZm142itZj7bTXx+TE8Psv63zeTg92a0wWmJttE2n7to2j0+ZiWfuOL6t/w12nZqY2XvHaf+F2x7ZPcpk32mY2tEx6xO3RrKaO1L15Kxas5iVB0mfLOCME5f1jLv7evbTTbfTq2WIyxyc1OLHacZ02y5uII7qPTHHzTjnJGLJorG830zpiPnPR5RnMSogKoigKj28TjW5nIx4azFZvO28+Eesz/ACVJmKxMzpG8/B4xuncuwxwuPOemab6dtUWrEes7b12/hLShy4+WnNXtScxnH7qIDsojNcPtXL5sasdIin79501/Dxn8IGLXrSM2mKx4yww26/lvm1jeLYb/AAi0x/qrENSmJrMxPrEzE/gjHHy8fLnpaLY1wgj7Yae7lx0mdotetd48N52V1mcRM+D5Deud2DFxONlzRnyWmkbxE1rET1+DRBx4uanNEzSZmInG8TH9VEB3UQQVAABuPbezY+dx4zWy3pOq1dq1rMdPmOHLy04a9rziNNMtOHv5vHji8nJhi02ik7bz6z038GPHWtotEWjSYiY+EqIDSiAoAAIIKIAqAAIAogAAiggCoAACAAAAAAAAAAAAAAAADafLn+LcX52/0Wdf7/xL87i4uPT1ycjFEz9K9d7fhDkHlz/FuL87f6LO094509uw4s/6MZ8dbx9aW3if5ev4PfxY9O2dM7/o+dy59WuNcf3fXl8jB2fgzfaIphpFMdf3rbbVr+M+v4uOdhzZOR3vFlyTqvktktafjNLf/MOv904GPu3CtjiYmZiL4b/S232z8pjpPzcc8u0tj7zgpeJras5K2ifCYpbeDlzF6eG39U4senyT/licuieb/wDDY/tqfwlwt3Tzf/hsf21P4S4W48/5/tDv7b/5/vLq/ljicrJxMmTDzbYInJas4/apkrvER90a56T18GDydqty++ZeHm5N72mJtOaaxNp2pE/l32j6erdPKH+HX/t7/wCmrH4v/wB15f8Acn/2UOnWJpx/OY85ce8xfl+VZxtDH8jydes44wZ5yTa215vSK1pWI31dLTM/SIOT5OyY8U2wcj3ckRvotTTFvhWdU9fpuzvm/Lkx8LDFLWrqzddp232rMx6fFuPFtaeHgtMzMzgpMzPrM6I6tenTtMY8vFy9Xlitbdo3nGjmeDybktji2fk+3eY30Vpqivwm0zH47NB7hwcvbuRbBl2mY2mLR6WrPpaHTPKObJltztd7X++lvumZ6zNt56/Vg/OH+exf2Ef6pcrVr07RGHope/qzS052y53L+nOLMxw8Mx6xgp/oh/Mcv6d4k6eJgn6YaT/KkLwf5Me70p8Wr+X+d3Hm+/8ArdNq120XnH7czPjXbaN4267tb85Wxzk4tY29yK33+umZjbf8d9nQ+Fz8PdOPOXDa9es1mOkXpb9sfGPWHJs/Cvxu+4MfIyWzVyZcd4yX9b1mem/h0mNpj0bv+ERrmdXHix6s2x16xnr+z1cHynn5GOuTPl9jVG8Uiuq+0+mrrER8vV8e4+V8/DxWzYcsZ60je1dOm8R4zEbzExH83V+4xx7cbJHJvfHi6a7Um0T6+M0iZ2+vTZhMHd+z4MMYa8uLUrWYjX7tp2+MzT0SeOkbTt88/wCiV5+WfqjffSK7Y+Pi5F23tPJ7peYxRFaV215Lflrv4dOsz8Ib1Hk2unry7avhijTv/wCrdsfluuOO20mm33ZMszt9dcxH7Nmhd65fdcfPy1i/Ix1i39KMeuKzTwmNP5t/Hffqx1rWsTMTOXWeTk5OS1a2inXxfLtvl+vOycrHbPNP1fJ7e9aROr169bRt6Mt/dC055r+sTGKKxOuaRqm077xFYtttH1mWQ8qTkt+vTl31zkpN9UbTq2nfePq8PmfuPKwcrFhw5r4qxji/2TNZm0zPrMevp6ehEUikWmP7pN+WeaaVtEba420ePg+WaczHe88m9NObJj2jHE76Lbb/AJo9WGx9ork7rft/vWiKzb+ppjedNd/y77ftdI8s2tk7dqtO9pzZZmfrMz1lrvHrb+9GbpP/ANyfwnHHU6xim2skct+3LE2/Gs401YLvPYqdqwUyxntl1X0bTSK7dN994tLe44HN/UIr/wASy6PZ329mmrbTvp16tW23R4vN/wDksX9t/wCGW4V/yMf/AOf/APraisRa3wee/La3HxzOJntPlHk1Lyz26uDjxy9c2nPTbTNY+zTafS2/Xf5PZ33tNefT35y2pODFedorFtX6XWd429Gu+Uc2W98+O2S9qUx10Um0zWu9p30x6Q+/mrLycdsEYr5q0tS8X0TaKz1j823T0+qbenosxf7n8oifH5eD39o4XMt2/DOPuGTFXJXeK+zS8495npS1p3hpfbezR3PPyqXz2pOG22rTFpvva0bzvaNvR1Hsf+G8P+zj/VLVvLX+b7l/v/8AjuTWPoI5LR68xrE7bRHmx9vKV/filM/9LTvbJanXfeftrWLTv067zMMV3by9ft2L3qZfexxMRbeum1d/SekzEw2Hv2bLTunArW9qxGidomdt5ybT+zo2vvkb9t5f9n/C0M9a/Vtosc3LE8MzbMX8sfPG7lXauxZu5V9ybRhxRO2qY3m0x66Y6en1no2WfKH3x/8AFTo2nefbjVv4bRq2mPxbt2mta9v4kV9ParP4zG8/taP2L9dnunJnL7u22T3NWrTq1fb69Plt4HWI67ZyTzctp5Zi0Vinl47sF3fskdtrhmua2Wct9G01iu3T4WllcvlS+PjzkjkROStZtNNO1ekbzEW33/HZkvN3/Q4v9pb/AEsFm5Pf/wBSnXTJGGadcmiuvRt+lP5ttvWdvRmYiJnZ1pflvx8cxesZtOe3n8P7NFbt5W/z9v7G38YaQ3fyt/n7f2Nv4w51/KHs9x/8eT/xluXmDuHI7fTBbBaKze9otvWLb7RG3r/2bPxsls+DFe9dNr0rNq/SZjrG0/weLn9w4vAiluRvteZiu1NfWPX5NL5/mitsdqcSl9Vo292+0bb+Na9Z3+fo9EziZ3/Z8KvFflpSK8fnP1+U7/6Mv2XtmPj3ycqt5n3Jy0immNqxGSfS2/X0+jL9y4OTm1po5OXj6N5n2/0vn91fRpHlbPlvny47ZL2pXFvFJtM1iZvHWI9N2Q80cjPg/Vvay5Mer3N9Fprv6eu0s5jrl1tS8+5iveM+U4zGMaM92H/DsPj1yf65ajwMGXN3fne1yLceaWvO8Vi8Wib7bWraYjZtnl//AAzB/wDX/rlguz/4v3L52/8AaH/FmJxPuZ+X/wCmB8xYM2LLhnLyLcib1ttvStIrtO21a1mY6vtxPLGfNSL58kYN+umK6rx8+sRHybH3atLdz7XF/TVb1+u/T9rN92vycfCy240W9zp+WN7RXf7prH1iGcRmXT1+SKcNK4rNvPG2uPg5z3XsUduwe9XPOSNUV0zTTPX4xMupTWbcTaI3mcG0R9ZnH0cNy8nm5cVoy5M98e8b69U138OtvR3LVNOLqj1rg3j5xj3K+bPuovWvF3tF57TvGnls59i8q3tiicnIimSY/LFNVY+EzvE/PaHg7V2i1udkx5raLcW1LzERFov93xmOkw2fy3ys3JwZ/dyWyTXJG02neY1R1jf6MLz8uTF32kUvakXtx4tptMao6dLbesfNMRtLrHJzTfl4ptGYrMxONMY0/Z0Dm8aOZx8mCbTSLxtvEb7dd/To5BftOWefk4eCfc0bb3tGmIjaJ3ttvt6/i6p3ecleDyJxTeLxXeJpvqjrHpt1a75amb4+TkyTa2WclYtN95ttFem+/VZ3l5fb3vxcN7xMTGnX/wBp/wAvg8ceVPt68r7vhj+3f56t2pcrtmbh8nHgy7bZLRFb19JiZ23jfxj6S6bysvbuPzK5c/IyY81Yjas2yaNO37sVmsxPiwfdudxOXPDjDlrktXkUnpFo+2Z6+tY+CTEPRw8/PNozm1bRO81xETidJh583lfRjtOLPbJePy1nHERM7+M6uh/dW3t/5mPc29NH2b/Tfff8dm491vbHweTaszExjnaY9WN8vXtft9NUzba94jfr039DDzfce49Kb99L9dNdv6OQ5cdsOS+O8bWpM1mPjD29vx2y8vBSt7YpteIi9fWs/WHr7zG3ceT/AL//AIYfjtH+IcX+0hh96bTPD323pn+Ybl3zjcmvD15OZbLWtq/Z7VKRO/jOmeuzxcby5TkYMWX9ZvX3KRbb24nbePTfU2LzF/h1/wDfp/Fle3f5Ljf2NP4NPgRz8lPb1ms4mb2jaI0xDSMHli96as2b25n0rFdW0f8ANO8dfk1LncLJwM84rzE9N62j0tWfFvHl3LkyZuZqva28xbrMz11T1Y/zR/mME/8A45/1I93Fzcse5nivaLRMZ2jTbLRo28fTxd/xRWuKkY9tMUjR9Ntun4P5/brx+f3HtUVxZcNsmL9GLRPpPX7L13jb4ddhv33DPNFOs1zGfpmcdnr5Hce88C++elLU39dEe3+Fq9Y/FqPG4ubuGeaYq9bTNpmfy1iZ9Zl2rFevKwVtakxXJXeaXjrtPhaJa/2jj4uPl51KbfbnisfWK6d4j8Oo8HH7qOOnLMcVa8lYiPp/Gd8bx8pYePK/29eT93wx/b+227W78DNwObgpk2mJyUmto9LRqj9vwdC5WTt+Dl1y58+THlrEbRqyaNtv3YrNZifFhu583icu3DjDlrktXkUnpFo+2fnEeOyN8PuOe0x27Wres5npjrOJ0nwbB3j/ACHJ/wBz/vDU+P5cjLhpkyZ7Y7WrFproidO/X1m0eDeOd7f6vf3fyb11fLXH/wAy8ndYyzws3s+unw8afpRHx2Hg4Oa9KVpS3Ttyb28tIaJwez4udOfRyLRXHfTW2iPujb1/N0+Dw8jtsYOfj4nuzaL6Pv0xExq+G7aPLP8A0eR/v1/0vNz4n/jnG6T19qf5bj6sc/JHuOXj7/TSkzGmsV1eLn9jrwuPfNGe19Mx9s0iPWdvXVL68PsFOTx8WaeRauuN9opE7dfrqbP33/D8vzp/qh6u0/5Hjf7n/eUeKfd8/wBtF+/1epMZxGnWGoYfLd7xM5c3t9Z0xFd5236TbrERv9Ia1zuDk4Ob2rffq2mlo/Sienp9d/Bt/ZcuS/O5sWtad956zv6X2/gyPca1t3Ht2r96/wCzrH7R6Y9zzcfPNL2i8dO2IjGPpzt/Rg8Hlu96RbNm9u0/o1rq2+c7x1+Tbe28S/C4/s2mLTF7TEx4xO207Pl3nNlwcLJfFMxbesTaPWImes//AKvx2bLlzcKtss2tOq0Ra3rNY9Ovj82Xzebl5+f288l7V6TfHXG+cf0aH3HDk5Hc82PHXVa142j/AOmOvyZvH5ama/1ORtb6VpvEfjMwyfDrWe786Z/NEV2+U7bvfz/1Kt8V+TmyY5r1pta9a9J/5YmNzL18nuuWJ4+KkzXHHSZmK9pmZrnGHO+4dszdv2m0xelukXj6/SY8JbDXy7W2KLxntvNItp9uPWa77fmevu3cOHyeFkpjy1veZrNY2t6xPxrEejaaTMcWsx6xhif9gTk937iOLimfot3mJ+n8sY3w0jF5cvbHE5M2i8xvpiu8R8JneP2NR5XHvxM1sV9t6+MekxPpMfNvnl2974s+q02++s9Z39Y6sF5h/wA7H9lX+Mj2cHPzfdX4eS0WiI8MYnadvNqgDT7gCAogKAIAICiAACAAAAAAAAAAAAAAAAAAAAAADNdp5ePg87DyMkWmmOZ3iu0261mOm8xHj9W4998w8TufD9jFTNW3uVtvetYjaN/paZ/Y5oOkXmImsaS5Tx1m0W840dR7P5ow8PiVwcmma9sc7UtSKz9nhE72jrHp8nhyd47f/wAXw9wxY89YiLe9Wa03m2maxav37bz4+jng16tsRG22mzPpVzM77xMTv4uk998wcTufEjBhpmrb3K23vFYjaN/peXNgYtabzmW6UikYjR0bsPf+L2ziWw5qZrWnJa+9IrMbTER42jr0eSneuNXvd+foy+1asxFdq6/yRX01bevxaINepbFY/wCOMM+lXNp3+qMTu6D3/vnF7rx8WLDTNWaZNU64rEbaZjwtZsGDzVwcXGx4px8jVTFWk7VptvFdv3/Rx4X1bZmfFn0aYiu+I3jdvHYO8cftc8mc1ctvdmunRFZ9Jt672j6vD37uWHunJplw1yVrXHonXERO+8z4TLVRnvM16+Tfp1i/ffPxHYcXmrg049MU4+TvXFFPy023iu37/o48JW8108y/HXkx28m5dh7xTtd80ZoyWx5YidqbTMXiek7TMR6er1d97xxO5Vw2wVz482K3S1orEaZ6+sWmd4mImGhi97Y6+SelTv33z8XVeH5ur7cV5eG1rRG03x6Zi3zpaY6z49dnl7j5i4Ofi5sHH4tqzlrp1zXHTb/07zP7HNBfUtjDH2/HE5jOudW1dn73l7VNq6fdxWneab7TE/vVnrtP1j0lvv8Ae/haf+lyd/ptTb+er/s4wEclq7F+DjvOZic/KcOhdq79xuHl5mTNjy//ABGX3KxTTbaOvSZm1fqwXfO4Yu5cqM2KL1rGOKffERO8TP0menVrQzNpmMTo3HFWL941br2PvsdsrfFlpbJitbVGnbVWfHpPSYn5w2mfNnDjLE14+TaY+/JtTX8IiInrG/1s5CNRyWiMOdvb8d7TaYnM64lv3fe98bufHx4sNMtZrk1TrisRttMeFpZ2PNHCjjRi9vkava0flptvo2/f9N3JA9S2ZnxPt+PFa74rvG7Odq7lftfI92K662jTem+29fhP1iW/cnzTxMvHyUriz6r0tXrFIiNUbeuqf4OSjMXmIw1fgpe0WmJzHzdS7b5k4fE4eDBfHnm2OumZrWm09ZnpveJYXtHeOPwM/LyZK5ZjPbeumKzMfdaeu9o+rRxe9tvkz9vx/Vr9eu7ce691wc3ncbkY65IpiiuqLRWLTtfV02tMenxbD3HzJw+XxM+GlM8WyV2ibVpt6xPXa8uWh3nf56k+3456a/Rpu6H2fvmTg8aKZ8GXJgraYplpG+n60nfp8usN24Hdbdyyz7WDJTBWs75cnSZt4VrEdPrv1lovY++cbt3HthzUy9bzfVWItHWI6bTMfRn8/mzi1r/RxZck+GralY+fWZ/k61ttr+z53NxTa9uvDOZ0tnb448Xl82ZYrHErG02i9sm3wjaP4vzm804b8a1YwZPdtSa7Tp9uJmNt9995j4bOe83mZufntmzTvM9IiPSseFax9GPcpvOZx5vZT21elK33muZ28ZGx9l5+Lt3JnLli9qzjtX7IiZ3nb6zDXBiJw9l6xes1nSYw3Xvvd+P3OmGuKuWs47WmdcVj1iPTa0tKAmczmUpSvHXrXRtHZO44e258mTLF7RbHpjRETO+qJ8Zh6O+91wdy9j2q5K+3q31xEfm29NrS08XtOMMejSeT1N+3x2/h0jtff+LwuHiwZKZptTVvNa1mOtpnpvaGM4Hd+Pxedy+ReuSaZ99MViuqN779d7RHp8WlC9p2+Tn9tx/X+X1/lv8A0bf3ruuLuGTBfBGSk4onraIid94mJja0s9xPNMRSI5OK02iPz49vu+M1mY2n5S5kHaSfbcU0rSYmYrpvv/Lfe8d8w9w4/s4seSPvrbVfTH5fDaJll58ycOePOPRn39rR+Wm2+jb9/wBN3K1XtLP2nF1rXFsVmZjfznH9m59k7tx+248tMtclpvasxois+kbdd7Qxfc+dXl82eThi1Y2pp1RETvT5TLADOdsOscNI5J5N+0677fw6ng804JpHvYcsX8dGmazP1jeYmGs/8cvi7hm5WKv2ZdtWO/jER9Y9JakLmXKvtOGvbFfyjExM7Oqf3l4OSI9zj5Zn6TXHeI+UzP8A2ahz+5YuZy8OauOcdMWmNP27zFbb77RtENaDK09rxcc5r28N58XSef5g4nK4ubDSmeLZK7RNq123+O1peTtPe+NweLGHJXLNova29YrMbT87Q0EMsfacXSaYt1me2vmyvcORTl8vLmpForeYmIttv6RHXaZfPg568blYc14ma0vFp29fw32Y4R6ukdOnljr88fFv3de98bncS2HHXLFptWd7RWI6T8LTP7Hu4nmHiYOPhxWpnm1MdaztWu28R4fe5mq5eT7Pi6RTFsRMz+XnLbO0dzw8DJntkrkmMm22mInxmeu9ofHvPcMXccmK2Kt6xSk1nXER6zv02mWsiO3oU9X1d+2Ma+WMDpuHzNx4pEZMOWsxER9s1tE7R8Zq5kBzcHHz47xO2mJw6NyfM9dMxx8NtU+lskxtHx0xvv8Azapwe55uFntl/wCp7n/Urb9P47+E/SWEBmnteGlbVim1tc7zP7unf3i4V4j3MGSZ+k1x3iPlMzH8Gqc3uOPlcvDmrjnHTFp+3pvMRbfeIjaI+TXAZ4/acXFOa9tJje0zGJ+ToXP77xeVxcuGlM0WvG0TaK7evjtaX04nmHBj4+OmamW16102msVmJ26R62jw9XOQc/seDp0xbHbt+W+mNW1cPumLg8rNbFS1sGWd9M7Ravy6zHTrHybDfzHxdVZrgyW69bWikTWPHT1mZ/nEOaA1f2fDyW7Wi2cY/Kd4iMbt87l3rjczi3w46ZYtaa7TaK7dJ38LS+/B77xeNxsOK9M02pXadort6+G9oc7Bn7Hh9P08W69u35b5xhtHbe5YeHyeRlvW81yb6YrEb9bb9d5h9O6d1x8vJx74IyUti3ne0RHXeJjbaZ+jUwdvtuP1PVxPbGNdsYxp8HSMfmPBbHtmw31eMV02rb/1TG3y6v3j8x8bT92HJTr0isVmNvDxr/BzQR5p/wD53t5z9Nt//advgz+TuVq8+/LwbxFp/LfxrtG9bREtqr5i4t6/1cGTf6bUvX/amHNgduT2fDyde0T9MRETEzE4jxnzbJ3XuOLnRjrixTjikzPXTG+8fSrYo7/xYwRj0Zt/b0eldt9O37znIJb2fDetaTFsU3j6pzmW19o7nh4FMtclck67RMaYifSPHeYeDuvMx87kRkxxaIikV+7aJ3iZ+kywYOse2445p5t+8677fwAg9aiAKgAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL6gg6ZxPKVr4635Oecc2jfRSsTNd/3pmdt/kxvc+wY+BfixXPbJXPljH1rETX069J2n1dOlsZx+rzRz8c26xbffy8Gn4eNn5E7YsWTJP8AyVmf4Rs+WTHfFe2O8abVmYtE+Ex4P6O4PDrwOPTj1tNopv1mIiZ3nfrEOZd/7NTBeuemS835XI07WiIrWb9fWOrduOYjLhx+6i95rMYjynff+znI6rj8n0iP6vLtv/yUiI/2p3a/3by9k7dinPTJ72KJiLbxpvXf0mfWJj5ejE0tHk7V9xxWnrFt502nH8tPpjvlnTSlrzPhWJtP7H1z8bNxrRXNjtjtNdUVtG07T47eH4u2dg7fXhcWuSt7WnkUx5J3iI0/b6Rt6x1eTvXZcfNtPJtlyVmtaU01rEx+fbfefm36c9cuH3dfU66V0zvnPwcew8bPyJ2xYsmSf+Wsz/CHyyY74r2peNNqzMWifCY8H9F8HiV4HHpx62m0U362iImd5367OXeY+004n/xUZL2nPmtvWYiIjeJt0mOqW48Rn+V4/dRfkmuMR/jrv/ZoDYuB2Xmdwrrx1iuP/wAy87RPy8Z/Brr+kuNFP1bD7W2j266NvTbT0SlezXueaeGI6xGZzGZ8nKreU+bEfbl495+m94/bNdmjXpOO9qW9azNZ+cTs6Ry+d3/t15vl0ZMUT6xjrbHt86xFq/i0ri8TP3Xk2riiN7za9pn8tImd5mZ/h4paI0iJyvFe+LW5LUmuNpr+sMQOp18o49P3cq+v4UjT/KZ3aXz+1Zu358eLJMWpkmIpkr6TG+09J9Jj6JNZh0p7jivOK23+Ex/HiwA6jn8p4647ziz5b5Ij7azWkRM/SZ8IfmnlKvt/fyp9zb9GkTSJ/Gd5Okuf3fD/AMv0lzBYjeYj6uh8XyrlvNv1jNGOImYrFIi02iP0uvSIn6erB937Nbtk0tF/cxXnaLbbWifpbw9PSYOsxu6V9xxWt1i2Z/T+Wy28q0rx5tHIt7sU1eke3vtvt+98N93MnZ8vbuRHBtX/AIhyJpGKZ06ce8xp306/zbeHr6NN7P2TF3Pj2y3zXxzW+nasVmPSJ8WpjTEPHw8/Wt7cnJ2iLRpWfP8AZpQ6TXyrvmvFs81xRtonTE3v06zt6RET0a/3fs1u2aL1v7mO87bzG1q2+k+HXwljrMPXX3PFe0Vi28/Kf6+LVh0HheWf1jDjzZORpjJWLRWtesb/ABtO37H65nle2LHa/HzTkmsb6L1iJnb92Y6br1ln7rh7de2+caTjPxc8G19m7Tj7nGbXkvj9ua7aYid99/Xf5M//AHVic+3v39qKx92mNc2nwiI6REfWUxK39zxUtNbWxMa7T+ni5xWtrztWs2n6REz/AAejNxs/H0+7jvj1xM11RtMxHwnq632TtlOFW+WuS1pyaqbTERERS8xvEx9dn67z2unOp71sl6zhx3mIiImJ8eu/ya67PJ99X1ev+OnbfOfh8XGBu3bvL367gpnvn0Vvv9ta7z0nb1mdmQ5Hlbakzgzza0R+W9YjV8Ims9PxTEvTPu+Gtus23icaTiP30c5GQ4vCzcvP7FI2vvOrfpFIj1m3yb1PlWmj/M21/wC5Gjf+epMN8nuOLimIvbEz4b/vs5qOlZPLGHHivf8AWMszWk220123iN9vk0/tvbM3crzFNqUr+a9vSN/CI8Z+BhK+54r1taLbV1mYx/VhR0u3lXHp+3k31fGkaf5RO7U6drvXuFOHnnRqn81eu9dpmLV3+phKe64eTt1t+MTM7TpDADoufyxFa19nNa1ptETrisVrXxt069PombyxpxTOLPNskRvptWIrbbwjad4+Bhzj3vt5x9es4jaf18HOwnp0RH0FEAUQBRAFEAUQBRAFEAUQBUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfuk2i1Zr+bVG3z36ftfh9KW0Xrb102if5TuI7dx+9cPn1ji8ml8OXJGi2LJW0RaZ6bVtHXr4b7NX772SnBwRyONky1rS8b47Xm0VmekWpPrE7snXzdxLdb8XLq+E47f7U7S1Lu/fsnc6xirj9rFE6pjfe1pj03npG0fSHqtasxrmfJ8rj4+SOSMV6V/wAozEw6h2G9snbePa9rXtOre1pm0z90+sz1lzjPxeZze8WwWvmpX9Yvalra5rWK721U3+3fb02fns/mGe3YvYy45y495ms1mItXf1jr0mN/lsyPO80VzX41+PivWcOTXPuTG1oms1mu1d9t4n1SbVtWN9CvHyU5L4rE9s4nyhsHL4nae2+3flRyM+S87Vm1smS95j4RaIj9jPd22t23ldP/ALFp2n5dN2oZfN2Gcf2cW85PDXNdET9d43tP8ofDmeZ+NyeJmwxhzRfJjmu86NO8x6/m32b7V33cPS5ZmkzWZxO+8T/EeT2eUst8mHkRe9rabUisWtM6Y0z0jf0hivNFuVTl1mls9cXtV30zeKbxafXb7d/T1a12ju1+1ZbWivuY8kRF6b7T09JifrDau4+ZuPy+JlwY8Oas5K6d7TXaPj0mXPtE0xl6Z4709x3isWrPwbj2LJbJ23j2va17TFt5tM2mfun1merkneZ5P65yIyTm0Rmvoi830evTTv09Pp4Mr2fzBPbsfsZcc5Me8zWazEWrv6x16TG/xjY733zF3TFjxY8eSmi+qZvNfpttERMpMxasb7px8d+PmtPXNbTrttGv/TSG98Xld37NWtZw2y4bbWrWYm9drRv9l67zX5fsaI6lxvNmLHipTJx8kTSta70tWYnaNv0tO37WK48Zh6+ftiMccckecT+jfuNm/WuPTJbHOP3K7zjvHWN/CY//AJ8Gvdo4+HjcnuVMURG2akbfu1murT8omZa9yfNu9Zjj4Ji0+l8sx0+Omvr/ADabwu68nhci2eJ1zk/6kW9L9d+v0n6T4Os3jMPmU9tyzTk/x7YxXPzzu6pzcva+NzKZuTky0zViNM/1tG30iKxon4x/Nr3e+5cPm4+NXDk13jPS35L1+30mYm1Yh6Y818W1Y9zi5d/p/TtEfKZ2n9jS+590r3Dk4stcU4q4oiNO8TMxFtW/SIiPklrRjaY/Vvh4L9qzat46xtOYmNNMauw90tanB5VqzMTGK20x4MB5XtNu39Zmdst4jfwjarD83zLxuVxs2GuHPE5KTWJnRtG/12sxvZ++YO28WcOTFlvPuWtvTTttMR9ZifBZtHb9nGODk9C8dJzN4nHywyvuX/vLtqtttp236be3vt/PqyPmn/I0/tq/6bNK/wCLYv8Ai/69oye3+59uv8mn66fX4vd3nvmDuXHrix48tJjJF976dtoifpM/VnMYl6PRv6vBPWcVrWJ+WMumZv8AJX/sJ/8AZtV8q/5HJ/bT/ph47+Z+Lbj2xezn3nHNN/s23mu2/wCb0YXs3esHbePbFkx5bzN5tvTTtttEeMx9F7RmHmjg5fR5I6TmbVmI+UZZi+S/95KxqnbaK7b9Npx77fz6sv5kpr4NYj1nNjiPnO8NFt3XFPdo52jJojb7ft19Kafrt+1ku69+w87jRixY8tLRkpeLW0bfb8plnMYn4u/o8nqcExWfprXM+Ethv2vh8Lixk5t82eMVaxO976a+GmlKztt4dWy8G+HJxsdsFLUxTE6K2iYnbf6TM+vh1aVj81YvaiMvHvOTbrpmui0/Xr1jf5S/eLzVh0R7uDJq3npTTpiN+kRvMT6evRcw8nJwe4tE5raZ7f8ALb9oXy1G2TnxH/mx/Gzw+ZeZyMXIxYseW+OsU1/Zaa72mZ9ZhjO1d4w8C/JtfHkt719UadPSN59d5j6sb3jn4+48iuXHW9IikV2vtvvEz9JljP04e6vDb7qb2r9ONZ8cQ2jyvmyZcvIi+S9vsrMRa0zG82neYj0jd9fM08mLYPbnLFJpeLaJtpnr6W09PT6tJ7b3DJ27P7tYi0TGm9J6aq/PwmPBu3I8z4MuDJSuDNFr0tXrNdo3jb1id/2ETthnk4uSvuY5K8cWjbw2nR7MHaOPg4VcnMyZckUprmmq0Y6R67VpT19esth7bk42XjxPFpamLVMRFomN/rMbzPRpnE8z0pgrTPhve9axXek12tERtvMW9Pj6vRh804dp9zBkj7vtjHp2ivhE7zHX69Gsw8fJwe5vFu1bTPbb6oxj4PV2itY7j3OemqL/ALJtP/d4fMePlXz8b2oyTXb7dG/TJq+Hjts1zjdwzx3LJyOLjtf3bWmcXjanrMdN+sevRucd/vm2x4OFnnNPTa/SlZ+tpjrtHj6J5O1+Pk4+avJFa3+iImJmIx9ON920Zd/1a+r19m2/z0df2tf8uxWO3Umu283vq+e/j+GzN8zJ7XEzXvMdMVt/pvNdun4+jkXbO7Ze2zMRWMmO3W1Jnbr9az4STOJh5OHhtzcPLFde9Zx5Trtn92/25PauFy8mS+TJTPO8X1e9MTv8Nprt9NvwY/Ny+Py+7cC2G2qa6ot9tqz1iZj80QT5n4sxvPGyzPx9uY/n6tTjudLdzrzbY5isWidFZiZ2iunpM7QmXq4vb3+q00vExx2rEzaJicxjEREZb55jtNe3ztMxvkpE7fTr0ZbtdptweLMzvM469ZaD3bveDuHG9mmPLWddbb207bRv9Jl7eF5h4/F42HFbFmmcdYrMxo2n5bymXCfbc321a9J7epM4/ZofIjbPmj/8l/8AVLzPtmvGTJkvHSLWtbr8Z3fFh+lrpHwABoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB6uPyMvFyxlxW03rvtO0T6xt6TvDN/8f7n/AP8AR/sY/wD3WtCuVuOl5zatZnxmInZmOT3Xm8zH7ebNNqb77RWtd9vrpiN2HBGq1rSMViKx4RGAAbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH3w4bcjLTFTbVe0Vjedo3n6y+DK9ttFedxrWmIiMtd5mdoj5yDzzxra4x0vjy2nfpS3ptG87zaKw82THbFbTeNp2ifWJ6WjePSZ8Ge496ZrcqkY8OO18N606zEWtF4n1yWtEWmInbrDI2tTjYuk4fcrwax0mltsnvfj98R+K4TLVMWG+b3NO39Ok5Lbzt9tfXb+b7YuJlzVpaunbJljDXedvvmN+vw+L29vy1pblWvpnfjZel52i0zNenSYmd/gynFz47Y+L0xYdufSZiszHTRH3Trtadvj6A1/NxMmGmvVjvXXNJmlt9N4/RnpExP08JfLj8e/JvNKTWJitrzNp2iK1jeZ36s/kiObinHgilL15FteKLbRk1b6csTeZnpG8W67RHV4e2be9ljesb4M1Y3mIiZmnSN5mI6g8OXjXxUjJvS9JnTF6W1V1eumfSYnbrtMPPjx3zWilI1Wnfp08I3n1+DY+LSuHHXj5slKXzZ8VvWt/brji33W9aRNpmIiJn4yzEZopl4dtVceSZ5FLb5Md7bafsjJasREbz6eEfUwmXPxu2C9KYaTNfctFsn61TXgjVO/TXN95mun8s16RPxfOmbHNsGGZxRitw764+z8+m8xqt66onbbruYMtNenDhnNGWYmI9rHOSd/GImI2j49W2VnFavHnPNMVItjicW+O+O/wBs7ZI0/fWN9pyRb6+rz483IxTyLZ74tX6vk9vrit1m9PSK9PjWP5GDLUn1rjvet7VjeKRE2n6RM7b/AM22X0cjj2iJxTny8XDaetKzN6ZZievSItp2mfSZh975Jp+sYsOTHqnh4NtNqbWvXTq2n0m22+/iYXLRxtnKnLh4uLHfbNE6b5rRfH0/dxUmu9o2/SmPH5Navak3iaUmlen2zbX+2YgHwG7ZKY4vzsu+HRl9mcW1sfWJyVmdNd942j83SNkvmwZsnKjPOKcWPk4ppERWIik3mLaNPWazX82264TLVK4LXwZM0TG2O1KzHjOvfbbw8Fxca+Wtr70pSs7Te86a7z+jHrMz8IiWy8m+X9T5Vct8U758c4q1tj/JE261in6G22zFxX9Z4WLHjmvuYcmSbUm0Vm0X07XjVMRO2209d0ViMlPatNdVLbbfdS2qs7x4S+TZsFMmLDamG2KORGWNf3Ypn29MadNrfbtFt9cRPze+/Iw4pn2JxRFubSLbRT8vtxr07+mObb/AMtKejj4p5GbHirMROS0ViZ9I3+u3VuVb482XTPtTo7hSuKsRTpinVvFYj1p0j6wuK+jLj/WLYdUczHOHacf244mdc/b+Wn5dosYTLS8mKccRM2pO82jaLRMxpnb7o9Y38N/WHwbnj9u1MM1vWL0pyZ01tjra8+7G1dVt9P29Yn129H75WWmKOTfHOGMlsPFnes0vMX3nXpnb8370xBgy0kbpktWfdtxpxRyL149pnfHH2zj/AKmjf7Ytr21xHV+8WTHXDSdNcv8A1f1msXwVra8zP59Ub7bbTSadPoYXLUcGC/JyRjx7TaYtMRM7b6Y32j47R0gpgvfFkzRtoxzWLTM7db+kRHjPR9sfIphtivjxzW+O1bavcmd9v+Xbpv8ANts24eHPiw1vS1MlsvI9a6Yvev8ARpaZ3rvX6W6RM9QaGN0nPWk3maxXLTi5fvyWw3tadcaJ2pGnVXrp8dn6waJ4tovemSuTjZbzNr46xGXrMUim2uckT11TPyMGWkPtkx3xTpvGmZrW23T0tG8T0+sNsvnra2XFvi9uODS1YiKR/VrjpMTv433/AB8HptevKy+3my09rNx8U1vM0+2+OKzaPrWZ+6Np2MGWio3u+bhXtizTGKI5OSs3ptG2OMNbViLR4VtbTM/WN3zwW2th/W5w2yRyYmnXHP8AT0zr1TX7dEztpifwBp9cV7U1xH2xaKTb6Wt6R9Xp5PFtxrXra+OdGT252t13iN99M9dPxZnHysubh549yN4zY7TXelf6e1onaOm8R09GWyX41s2Sb2w235mSazM1mN/Z+ybf8mvbf9FcJlpWLDOXHmvExEYqxafrMTaK9P5vM2umfkYsfKnNfH7ns1inXFM/9aPTT03j1j6R6PfFsNtV6zX9Yvg49t6Tiraek+5trjRFt9OqOk7IZaKPfzbVvyck0pGOJn8sTW0RO3XrX7es7z06PAjQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD9RM1neJmJ+sdPV+QAAAAAAAABFAAAAAAAH1xZLYclclOlqTFqztv1j4PnM6pmZ9ZnefxQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/9k=" aria-describedby="vdesc" title="LEX-VEKTOR Demo: KI-Tool für Bewerbungen: Hochrisiko?">
+<source src="../DEMO-VIDEOS/LEX-VEKTOR-Demo-ki-compliance.mp4" type="video/mp4">
+Ihr Browser kann dieses Video nicht abspielen. <a href="../DEMO-VIDEOS/LEX-VEKTOR-Demo-ki-compliance.mp4">Video herunterladen (MP4)</a>.
+</video></div></div>
+<div><span class="eyebrow"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Demo-Video · ca. 1 Min.</span>
+<h2>KI-Tool für Bewerbungen: Hochrisiko?</h2>
+<p id="vdesc">Im Video wird gefragt, ob ein KI-Tool zur Vorsortierung von Bewerbungen immer ein Hochrisiko-System ist, welche Pflichten das Unternehmen als Betreiber hat und ab wann sie gelten. LEX-VEKTOR prüft 18 Normen und antwortet nach rund 27 Sekunden mit verlinkten Artikeln des AI Act.</p>
+<p class="note">Das Video zeigt einen echten Lauf, ohne Ton. Die wichtigsten Inhalte der Antwort stehen unten als Text. Fristen und Geltungsbeginn stehen im verlinkten Originaltext (Art. 113 AI Act, Fassung nach VO (EU) 2026/1744).</p>
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Live-Demo im Erstgespräch</a>
+</div></div></section>
+
+<section id="antwort"><div class="wrap">
+<span class="eyebrow"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Was die Antwort enthält</span>
+<h2>Kurzantwort, Rechtsgrundlagen, Ausnahmen, offene Punkte</h2>
+<p class="lead">Drei Kernaussagen aus der Demo-Antwort, jeweils mit der Norm, auf die sie sich stützen:</p>
+<div class="facts"><div class="fact"><span class="norm">Anhang III Nr. 4 AI Act</span><p>KI-Systeme, die bestimmungsgemäß Bewerbungen <strong>sichten oder filtern</strong> und Bewerber bewerten, sind <strong>grundsätzlich Hochrisiko-KI-Systeme</strong>.</p></div><div class="fact"><span class="norm">Art. 26 Abs. 2 AI Act</span><p>Als Betreiber müssen Sie die <strong>menschliche Aufsicht</strong> Personen übertragen, die die nötige Kompetenz, Ausbildung und Befugnis haben, und sie dabei unterstützen.</p></div><div class="fact"><span class="norm">Art. 6 Abs. 3 und Art. 113 AI Act</span><p>Ausnahmen gibt es nur in engen Fällen, etwa bei rein <strong>vorbereitenden Aufgaben</strong> ohne Einfluss auf die Entscheidung, und <strong>nie bei Profiling</strong>. Die Pflichten für Hochrisiko-Systeme nach Anhang III gelten ab dem <strong>2. Dezember 2027</strong>.</p></div></div>
+<div class="box" style="margin-top:22px"><p style="margin:0"><strong>Auch die DSGVO-Seite wird mitgedacht:</strong> Für die Datenschutz-Folgenabschätzung nach Art. 35 DSGVO nutzen Sie die Informationen des Anbieters (Art. 26 Abs. 9 AI Act). Als offenen Punkt benennt die Antwort, wo genau die Grenze zwischen „vorbereitender Aufgabe“ und Einfluss auf die Entscheidung verläuft: das ist im Einzelfall zu prüfen.</p></div>
+<p class="note" style="margin-top:12px">Sinngemäße, gekürzte Wiedergabe aus der Demo-Antwort. Maßgeblich ist der verlinkte Gesetzeswortlaut.</p>
+</div></section>
+<section id="nutzen" class="alt"><div class="wrap">
+<span class="eyebrow"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Nutzen</span>
+<h2>Was das in Ihrem Alltag bedeuten kann</h2>
+<p class="lead">Angenommen, in Ihrem Unternehmen kommen pro Woche fünf KI-Fragen auf, für die bisher jemand im AI Act oder in der DSGVO suchen muss:</p>
+<div class="calc">
+<form class="form" id="calcform" onsubmit="return false" aria-label="Beispielrechnung anpassen">
+<div><label for="c-n">Rechercheintensive Fragen pro Woche</label><input id="c-n" type="number" min="0" step="1" value="5" inputmode="numeric"></div>
+<div><label for="c-m">Minuten Suche je Frage bisher</label><input id="c-m" type="number" min="0" step="5" value="60" inputmode="numeric"></div>
+<div><label for="c-k">Minuten je Frage mit LEX-VEKTOR inkl. Quellenprüfung</label><input id="c-k" type="number" min="0" step="1" value="10" inputmode="numeric"></div>
+<div><label for="c-r">Interner Stundensatz in €</label><input id="c-r" type="number" min="0" step="5" value="80" inputmode="numeric"></div>
+<p class="note" style="grid-column:1/-1;margin:0">Alle Werte sind Annahmen. Setzen Sie Ihre eigenen Zahlen ein.</p>
+</form>
+<div class="result" aria-live="polite">
+<span class="tag">Beispielrechnung · Schätzung</span>
+<div class="rows">
+<div><span>Suchzeit bisher (5 × 60 Min. × 80 €/Std.)</span><b id="o-gross">400 €</b></div>
+<div><span>Eingesparte Zeit pro Woche (nach Prüfzeit)</span><b id="o-h">–</b></div>
+<div><span>Hochgerechnet auf 45 Arbeitswochen</span><b id="o-year">–</b></div>
+</div>
+<p style="margin:0" class="muted">Eingesparte Arbeitszeit pro Woche:</p>
+<p class="big" id="o-eur">≈ 333 €</p>
+<p class="note" style="margin:0">Rechenbeispiel mit Annahmen, keine Garantie. Die bisherige Suchzeit ist eine Schätzung (30–60 Min. je nach Frage); die Antwortzeit im Demo-Video wurde gemessen. Laufende KI-Kosten pro Frage liegen nach unserer Schätzung im Cent-Bereich und sind hier nicht abgezogen.</p>
+</div></div></div></section>
+<section id="eigene-dokumente"><div class="wrap own">
+<div><span class="eyebrow"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Auch mit Ihren eigenen Dokumenten</span>
+<h2>Gesetz plus Ihre internen Regeln in einer Suche</h2>
+<p>Die Gesetzeslage ist das eine, Ihre eigenen Festlegungen das andere. In einem Projekt binden wir Ihre KI-Richtlinie, Ihr Verarbeitungsverzeichnis und die Unterlagen Ihrer KI-Anbieter ein, damit die Antwort Gesetz und interne Regel gemeinsam zeigt, jeweils mit Fundstelle.</p>
+<div class="docs"><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>KI-Richtlinie</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Verarbeitungsverzeichnis</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Datenschutz-Folgenabschätzungen</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Betriebsanleitungen der KI-Anbieter</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>IT-Betriebsvereinbarung</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Schulungsunterlagen</span></div></div>
+<div class="box warn"><h3><i class="fa-solid fa-shield-halved" aria-hidden="true" style="color:var(--amber);margin-right:.4em"></i>Ehrlich zum Datenschutz</h3>
+<p>Die öffentliche Demo nutzt aktuell einen Vermittlungsserver in den USA und ist <strong>nicht für personenbezogene oder vertrauliche Daten</strong> gedacht.</p>
+<p style="margin:0">Für Kundenprojekte mit eigenen Dokumenten ist als Zielarchitektur ein Betrieb auf <strong>EU-Servern</strong> vorgesehen; Details stimmen wir vor Projektstart mit Ihnen ab.</p></div>
+</div></section>
+<section id="kontakt" class="alt"><div class="wrap">
+<h2 class="center">So kommen Sie zu Ihrer eigenen KI-Compliance-Recherche</h2>
+<div class="steps">
+<div class="step"><h3>Erstgespräch</h3><p style="margin:0">Kostenlos und unverbindlich: Wir schauen, welche Fragen bei Ihnen regelmäßig anfallen und ob sich der Einsatz lohnt.</p></div>
+<div class="step"><h3>Umfang festlegen</h3><p style="margin:0">Welche Gesetze, welche internen Dokumente, wer nutzt es? Danach erhalten Sie ein Festpreis-Angebot.</p></div>
+<div class="step"><h3>Pilot mit Ihren Dokumenten</h3><p style="margin:0">Sie testen mit echten Fragen aus Ihrem Alltag und entscheiden dann über den weiteren Einsatz.</p></div>
+</div>
+<div class="cta" style="margin-top:36px">
+<h2>Lohnt sich das für Ihr Team?</h2>
+<p class="mx">Finden Sie es in einem kostenlosen Erstgespräch heraus, oder beantworten Sie vorab ein paar kurze Fragen.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch buchen</a>
+<a class="btn btn-s" href="../FUNNEL/index.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Kurz-Fragebogen ausfüllen</a>
+</div>
+<p class="note" style="margin:0">Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung.</p>
+</div></div></section>
+<section id="faq"><div class="wrap mx faq"><h2 class="center">Häufige Fragen</h2>
+<details><summary>Was passiert mit unseren Daten?</summary><div><p>Gesetzestexte und Suchindex stecken in der Anwendung selbst, die Suche nach passenden Normen läuft lokal im Browser. An das Sprachmodell gehen nur Ihre Frage und eine begrenzte Auswahl gefundener Normtexte (höchstens 20 pro Anfrage). Ein eingebautes Datenfluss-Panel zeigt jeden ausgehenden Request mit Inhalt und Größe.</p><p><strong>Wichtig:</strong> Die hier gezeigte Demo läuft derzeit über einen Vermittlungsserver in den USA. Geben Sie dort deshalb keine personenbezogenen oder vertraulichen Daten ein. Für Kundenprojekte ist als Zielarchitektur ein Betrieb auf Servern in der EU vorgesehen; die konkrete Konfiguration für Ihre Daten legen wir im Projekt gemeinsam mit Ihnen bzw. Ihrem Datenschutzbeauftragten fest.</p></div></details>
+<details><summary>Was kostet das?</summary><div><p>Das Erstgespräch ist kostenlos und unverbindlich. Für ein Projekt mit Ihren eigenen Dokumenten erhalten Sie anschließend ein Festpreis-Angebot, das sich nach Umfang und Dokumentenmenge richtet. Die laufenden KI-Kosten pro Frage liegen nach unserer Schätzung im Cent-Bereich, abhängig vom gewählten Modell.</p></div></details>
+<details><summary>Wie genau sind die Antworten?</summary><div><p>Die Antwort stützt sich auf die gefundenen Normtexte, jedes Zitat ist verlinkt und zeigt den Wortlaut. Trotzdem kann ein Sprachmodell eine Norm falsch einordnen oder etwas übersehen; das haben wir in eigenen Tests auch beobachtet. Prüfen Sie deshalb vor jeder Entscheidung die verlinkte Fundstelle, besonders bei Fristen, Stichtagen und Übergangsregeln. Kommentarliteratur und Rechtsprechung sind in den gezeigten Paketen nicht enthalten.</p><p>Gesetzesstand der Demo: amtliche Quellen bis 30.11.2026.</p></div></details>
+<details><summary>Ersetzt LEX-VEKTOR die Rechts- oder Steuerberatung?</summary><div><p>Nein. LEX-VEKTOR ist eine <strong>Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung</strong>. Es hilft Ihnen, die einschlägige Norm schneller zu finden und Fragen an Ihre Datenschutzbeauftragten und Ihre Rechtsberatung gezielter zu stellen. Die verbindliche Einschätzung im Einzelfall bleibt bei den dafür zugelassenen Berufen.</p></div></details>
+<details><summary>Können wir eigene Dokumente einbinden?</summary><div><p>Ja, das ist der eigentliche Projektkern: Ihre internen Regelungen werden zusammen mit den Gesetzen durchsuchbar. Welche Formate und Ablageorte sinnvoll sind, klären wir im Erstgespräch.</p></div></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><p class="brand" style="margin:0 0 .6em">LEX<span>-</span>VEKTOR</p>
+<p>Ein Angebot der Domvs Avrea O.P.N GmbH, Düsseldorf.</p>
+<p>LEX-VEKTOR ist eine Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung im Einzelfall.</p>
+<p class="muted">Alle Zeit- und Kostenangaben auf dieser Seite sind Schätzungen bzw. Beispielrechnungen, sofern nicht als gemessen gekennzeichnet.</p></div>
+<div><h3>Anwendungsfälle</h3><ul>
+<li><a href="hr.html">HR &amp; Arbeitsrecht</a></li><li><a href="steuer.html">Buchhaltung &amp; Steuer</a></li><li><a href="ki-compliance.html">KI-Compliance</a></li><li><a href="index.html">Übersicht</a></li></ul></div>
+<div><h3>Rechtliches &amp; Kontakt</h3><ul>
+<!-- TODO: Impressum-/Datenschutz-URL vor Go-live verifizieren -->
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Impressum</a></li>
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Datenschutz</a></li>
+<li><a href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Kostenloses Erstgespräch buchen</a></li>
+<li><a href="../FUNNEL/index.html">Kurz-Fragebogen</a></li></ul>
+<p style="margin-top:1em">© 2026 Domvs Avrea O.P.N GmbH</p></div>
+</div></footer>
+<script>
+(function(){
+  var f=document.getElementById('calcform'); if(!f) return;
+  var nf=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
+  var nf1=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+  function v(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>=0?x:0;}
+  function upd(){
+    var n=v('c-n'),m=v('c-m'),k=v('c-k'),r=v('c-r');
+    var saveMin=Math.max(0,n*(m-k)), h=saveMin/60, eur=h*r;
+    document.getElementById('o-gross').textContent=nf.format(n*m/60*r)+' €';
+    document.getElementById('o-h').textContent=nf1.format(h)+' Std.';
+    document.getElementById('o-eur').textContent='≈ '+nf.format(eur)+' €';
+    document.getElementById('o-year').textContent='≈ '+nf.format(eur*45)+' €';
+  }
+  f.addEventListener('input',upd); upd();
+})();
+</script>
+</body>
+</html>

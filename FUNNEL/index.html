@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Rechercheagent für HR, Finanzen &amp; Compliance im Mittelstand | Domvs Avrea</title>
+<meta name="description" content="Für KMU mit 10–250 Mitarbeitenden: ein eigener KI-Rechercheagent auf amtlichen Gesetzestexten und Ihren Firmendokumenten. Jede Antwort mit verlinkter Quelle. Recherchehilfe, keine Rechtsberatung.">
+<!-- Vor dem Go-live entfernen, solange die Seite ein Entwurf ist: -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050510">
+<!-- Font Awesome 6.4 (vor Go-live selbst hosten, siehe README) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+/* Schriften: KEINE Google Fonts (DSGVO). Orbitron/Inter als woff2 selbst hosten, bis dahin lokale Systemschrift als Fallback. */
+@font-face{font-family:"Orbitron";src:local("Orbitron"),local("Orbitron Bold");font-display:swap}
+@font-face{font-family:"Inter";src:local("Inter"),local("Inter Regular");font-display:swap}
+:root{
+  --bg:#050510;--bg2:#0a0a1a;--card:#0e1328;--card2:#111a33;
+  --blue:#3b82f6;--blue2:#60a5fa;--blue-btn:#2563eb;--em:#10b981;--em2:#34d399;
+  --tx:#f1f5f9;--tx2:#cbd5e1;--mut:#94a3b8;--line:rgba(96,165,250,.2);--warn:#fbbf24;
+  --r:14px;--max:1120px;
+  --fh:"Orbitron","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fb:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--fb);font-size:17px;line-height:1.65;color:var(--tx2);background:linear-gradient(180deg,var(--bg2),var(--bg) 40%);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:var(--blue2)}
+a:hover{color:#93c5fd}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--fh);color:var(--tx);line-height:1.25;letter-spacing:.02em;margin:0 0 .6em}
+h1{font-size:clamp(1.65rem,5.2vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.35rem,3.6vw,2rem);font-weight:700}
+h3{font-size:1.08rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--blue-btn);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:.9em}
+.lead{font-size:1.1rem;color:var(--tx2);max-width:760px}
+.muted{color:var(--mut);font-size:.92rem}
+section{padding:64px 0}
+section.alt{background:rgba(14,19,40,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rule::before{content:"";display:block;width:64px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--em));margin-bottom:14px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:50;background:rgba(5,5,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{font-family:var(--fh);font-weight:800;color:var(--tx);text-decoration:none;font-size:.95rem;letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.brand i{color:var(--em)}
+.brand small{display:block;font-family:var(--fb);font-weight:500;letter-spacing:0;color:var(--mut);font-size:.72rem}
+.nav{display:none;gap:22px}
+.nav a{color:var(--tx2);text-decoration:none;font-size:.92rem}
+.nav a:hover{color:var(--tx)}
+@media(min-width:900px){.nav{display:flex}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:1rem;text-decoration:none;border-radius:10px;padding:14px 22px;border:1px solid transparent;cursor:pointer;min-height:48px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary{background:var(--blue-btn);color:#fff;box-shadow:0 0 24px rgba(59,130,246,.35)}
+.btn-primary:hover{background:#1d4ed8;color:#fff;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--tx);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--blue2);color:var(--tx)}
+.btn-sm{padding:9px 14px;min-height:40px;font-size:.9rem}
+
+/* Hero */
+.hero{padding:56px 0 48px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(59,130,246,.18),transparent 60%);pointer-events:none}
+.hero .grid{display:grid;gap:36px;align-items:center;position:relative}
+@media(min-width:960px){.hero .grid{grid-template-columns:1.15fr .85fr}}
+.hl{background:linear-gradient(90deg,var(--blue2),var(--em2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.facts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+.facts i{color:var(--em);margin-top:5px}
+.hero-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.qa-q{font-size:.95rem;color:var(--tx);background:rgba(59,130,246,.1);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.qa-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.1);color:var(--em2)}
+.chip.blue{border-color:rgba(96,165,250,.4);background:rgba(59,130,246,.1);color:var(--blue2)}
+.src{font-size:.88rem;color:var(--tx2);border-left:3px solid var(--em);padding-left:12px}
+
+/* Cards / grids */
+.g2,.g3{display:grid;gap:18px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(59,130,246,.14);color:var(--blue2);font-size:1.15rem;margin-bottom:14px}
+.card ul{margin:0;padding-left:1.15em}
+.card li{margin-bottom:.4em}
+.step-n{font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--em2);letter-spacing:.1em}
+.calc{margin-top:22px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.35);border-radius:var(--r);padding:16px 18px;font-size:.95rem}
+.calc strong{color:var(--warn)}
+
+/* Demo */
+.video-box{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 0 30px rgba(59,130,246,.18);background:#000;aspect-ratio:16/9}
+.video-box video{width:100%;height:100%;object-fit:contain}
+.demo-grid{display:grid;gap:26px}
+@media(min-width:960px){.demo-grid{grid-template-columns:1.4fr 1fr;align-items:start}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--tx);font-weight:600}
+td.num{font-variant-numeric:tabular-nums;color:var(--tx)}
+caption{text-align:left;color:var(--mut);font-size:.85rem;padding-bottom:8px}
+
+/* Offer */
+.offer{display:flex;flex-direction:column}
+.offer.feat{border-color:rgba(16,185,129,.5);box-shadow:0 0 28px rgba(16,185,129,.12)}
+.offer .tag{align-self:flex-start;margin-bottom:12px}
+.price{font-family:var(--fh);font-size:1.45rem;color:var(--tx);margin:4px 0 2px}
+.price-note{font-size:.82rem;color:var(--mut);margin-bottom:14px}
+.offer ul{flex:1;margin-bottom:16px}
+
+/* For / not for */
+.yes li::marker{color:var(--em)}
+.no li::marker{color:#f87171}
+.card.no{border-color:rgba(248,113,113,.3)}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;color:var(--tx);font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:1.4rem;color:var(--blue2)}
+details[open] summary::after{content:"–"}
+details .a{padding:0 18px 16px}
+
+/* Final CTA */
+.final{text-align:center}
+.final .card{max-width:820px;margin:0 auto;padding:36px 22px;background:linear-gradient(160deg,var(--card2),var(--card))}
+
+/* Disclaimer + Footer */
+.notice{display:flex;gap:12px;align-items:flex-start;background:rgba(59,130,246,.07);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.9rem}
+.notice i{color:var(--blue2);margin-top:4px}
+footer{border-top:1px solid var(--line);padding:36px 0 90px;font-size:.88rem;color:var(--mut)}
+footer .row{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:var(--tx2)}
+
+/* Sticky Mobile-CTA */
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;transform:translateY(140%);transition:transform .25s}
+.mcta.show{transform:none}
+@media(max-width:599px){.top .btn{display:none}.brand small{font-size:.7rem}}
+.mcta .btn{width:100%}
+@media(min-width:900px){.mcta{display:none}footer{padding-bottom:36px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Domvs Avrea, zum Seitenanfang">
+      <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+      <span>DOMVS AVREA<small>KI-Recherche für den Mittelstand</small></span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#problem">Problem</a>
+      <a href="#ablauf">So funktioniert’s</a>
+      <a href="#demo">Demo</a>
+      <a href="#angebot">Angebot</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="fragebogen.html">Erstgespräch anfragen</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO: 3S-Formel = Zielgruppe (HR/Finanzen/Compliance im Mittelstand) + Problem (stundenlange Suche) + Methode (eigener KI-Rechercheagent mit Quellen) -->
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">Für HR-, Finanz- &amp; Compliance-Teams in KMU mit 10–250 Mitarbeitenden</span>
+      <h1>Schluss mit stundenlanger Suche in Gesetzen und Richtlinien: <span class="hl">Ihr eigener KI-Rechercheagent</span> antwortet in Sekunden – mit verlinkter Quelle.</h1>
+      <p class="lead">Wir bauen Ihrem Team einen Rechercheagenten, der amtliche Gesetzestexte und Ihre eigenen Dokumente durchsucht. Jede Aussage ist mit der Fundstelle verlinkt, damit Ihr Team sie in einem Klick prüfen kann. DSGVO-bewusst konzipiert.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="fragebogen.html"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> 2-Minuten-Fragebogen &amp; Termin</a>
+        <a class="btn btn-ghost" href="#demo"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Demo ansehen</a>
+      </div>
+      <p class="muted">Kostenloses Erstgespräch. Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung.</p>
+      <ul class="facts">
+        <li><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span><strong>12–28 Sekunden</strong> pro Antwort in unseren vier aufgezeichneten Demo-Läufen</span></li>
+        <li><i class="fa-solid fa-link" aria-hidden="true"></i><span>Jede zitierte Norm ist mit dem amtlichen Wortlaut verlinkt</span></li>
+        <li><i class="fa-solid fa-code" aria-hidden="true"></i><span>Kein Kurs, kein Countdown, kein Closer: ein Entwickler, der für Sie baut</span></li>
+      </ul>
+    </div>
+    <aside class="hero-card" aria-label="Beispiel aus dem Demo-Lauf Arbeitsrecht">
+      <div class="eyebrow" style="margin-bottom:.6em">Beispiel aus der Demo</div>
+      <div class="qa-q"><i class="fa-regular fa-comment" aria-hidden="true"></i> „Eine Mitarbeiterin in der Probezeit hat uns mitgeteilt, dass sie schwanger ist. Wir wollten ihr eigentlich kündigen. Dürfen wir das noch?“</div>
+      <div class="qa-meta">
+        <span class="chip"><i class="fa-solid fa-check" aria-hidden="true"></i> Antwort in 12 s</span>
+        <span class="chip blue">10 Normen geprüft</span>
+        <span class="chip blue">Quelle verlinkt</span>
+      </div>
+      <p class="src"><strong style="color:var(--tx)">Kurzantwort des Agenten:</strong> Nein, die Kündigung ist während der Schwangerschaft unzulässig, auch in der Probezeit. Fundstelle: § 17 Abs. 1 MuSchG.</p>
+      <p class="muted" style="margin:0">Aufgezeichneter Lauf vom 07.12.2026. Ergebnis immer selbst an der verlinkten Norm prüfen.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="alt" id="problem">
+  <div class="wrap">
+    <div class="rule"></div>
+    <span class="eyebrow">Das Problem</span>
+    <h2>Ihr Team ist Experte für sein Fach, nicht für Paragraphensuche.</h2>
+    <p class="lead">Ob Mutterschutz, Aufbewahrungsfristen für E-Rechnungen oder KI-Einsatz im Bewerbungsprozess: Die Antwort steht irgendwo in Gesetzen, Verordnungen, Verwaltungsanweisungen oder Ihrem eigenen Handbuch. Sie zu finden kostet Zeit.</p>
+    <div class="g3" style="margin-top:26px">
+      <div class="card">
+        <div class="ic"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+        <h3>Suchen statt arbeiten</h3>
+        <p>Gesetze googeln, Paragraphen querlesen, veraltete Kommentare und Foren aussortieren. Und am Ende bleibt die Unsicherheit, ob die Fassung noch aktuell ist.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i></div>
+        <h3>Wissen verstreut</h3>
+        <p>Betriebsvereinbarungen, Richtlinien, Prozessbeschreibungen und Verträge liegen in Ordnern, Laufwerken und Postfächern. Wer etwas weiß, wird ständig gefragt.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>
+        <h3>Warten auf Rückruf</h3>
+        <p>Für jede Detailfrage gleich die Kanzlei oder Steuerberatung anrufen ist teuer und langsam. Oft hätte eine gute Vorrecherche gereicht, um die richtige Frage zu stellen.</p>
+      </div>
+    </div>
+    <div class="calc" role="note">
+      <strong><i class="fa-solid fa-calculator" aria-hidden="true"></i> Beispielrechnung (Schätzung, kein Messwert):</strong>
+      5 Recherchefragen pro Woche × 45 Minuten Suche = rund 3,75 Stunden pro Person und Woche. Wie viel es bei Ihnen ist, klären wir im Readiness-Check mit Ihren eigenen Zahlen.
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="rule"></div>
+    <span class="eyebrow">Die Methode</span>
+    <h2>So funktioniert’s: in 3 Schritten zu Ihrem Rechercheagenten</h2>
+    <div class="g3" style="margin-top:26px">
+      <div class="card">
+        <div class="step-n">SCHRITT 1</div>
+        <h3>Fragen &amp; Dokumente sichten</h3>
+        <p>Im Readiness-Check sammeln wir Ihre typischen Fragen und die Dokumente, aus denen die Antworten kommen sollen: welche Gesetze, welche internen Unterlagen, wer fragt was.</p>
+      </div>
+      <div class="card">
+        <div class="step-n">SCHRITT 2</div>
+        <h3>Agent bauen</h3>
+        <p>Wir indexieren die passenden Gesetzespakete aus amtlichen Quellen (z. B. gesetze-im-internet.de, EUR-Lex) und Ihre eigenen Dokumente. Ein KI-Agent sucht darin selbstständig, in mehreren Runden.</p>
+      </div>
+      <div class="card">
+        <div class="step-n">SCHRITT 3</div>
+        <h3>Fragen, prüfen, entscheiden</h3>
+        <p>Ihr Team fragt in normaler Sprache. Der Agent liefert Kurzantwort, Rechtsgrundlagen, Voraussetzungen und offene Punkte. Jede Fundstelle ist verlinkt; die Entscheidung trifft ein Mensch.</p>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:22px">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <p style="margin:0"><strong style="color:var(--tx)">Datenschutz von Anfang an mitgedacht:</strong> Für Kundenprojekte ist der Betrieb auf EU-Servern vorgesehen, das System ist DSGVO-bewusst konzipiert. Im Prototyp läuft die Suche über die Texte im Browser; an das Sprachmodell gehen nur die Frage und eine begrenzte Auswahl gefundener Textstellen. Die konkrete Datenschutz-Ausgestaltung (AVV, Hosting, Zugriffe) legen wir im Projekt mit Ihnen fest.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="demo">
+  <div class="wrap">
+    <div class="rule"></div>
+    <span class="eyebrow">Demo</span>
+    <h2>Echter Lauf, ungeschnittene Antwortzeit: Arbeitsrecht</h2>
+    <p class="lead">Der Prototyp LEX-VEKTOR beantwortet eine HR-Frage aus amtlichen Gesetzestexten. Im Kundenprojekt kommen Ihre eigenen Dokumente dazu.</p>
+    <div class="demo-grid" style="margin-top:22px">
+      <div>
+        <div class="video-box">
+          <video controls preload="metadata" playsinline poster="img/poster-hr-arbeitsrecht.jpg" aria-describedby="demo-desc">
+            <source src="../DEMO-VIDEOS/LEX-VEKTOR-Demo-hr-arbeitsrecht.mp4" type="video/mp4">
+            Ihr Browser kann dieses Video nicht abspielen. <a href="../DEMO-VIDEOS/LEX-VEKTOR-Demo-hr-arbeitsrecht.mp4">Video herunterladen</a>.
+          </video>
+        </div>
+        <p id="demo-desc" class="muted" style="margin-top:10px">Inhalt des Videos (knapp 1 Minute): Frage zur Kündigung einer schwangeren Mitarbeiterin in der Probezeit. Der Agent prüft 10 Normen und antwortet nach 12 Sekunden mit Verweis auf § 17 MuSchG.</p>
+      </div>
+      <div class="card">
+        <h3>Gemessene Laufzeiten</h3>
+        <table>
+          <caption>Unsere 4 aufgezeichneten Demo-Läufe, 07.12.2026</caption>
+          <thead><tr><th scope="col">Thema</th><th scope="col">Antwort</th><th scope="col">Normen geprüft</th></tr></thead>
+          <tbody>
+            <tr><td>HR / Arbeitsrecht</td><td class="num">12 s</td><td class="num">10</td></tr>
+            <tr><td>Steuer / E-Rechnung</td><td class="num">13 s</td><td class="num">13</td></tr>
+            <tr><td>KI-Compliance / AI Act</td><td class="num">27 s</td><td class="num">18</td></tr>
+            <tr><td>Kirchlicher Datenschutz</td><td class="num">28 s</td><td class="num">37</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin:12px 0 0">Vier Läufe sind keine Statistik. Laufzeiten hängen von Frage, Modell und Datenmenge ab. KI kann Normen falsch anwenden; deshalb ist jede Fundstelle verlinkt und muss geprüft werden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="angebot">
+  <div class="wrap">
+    <div class="rule"></div>
+    <span class="eyebrow">Angebot</span>
+    <h2>Klein anfangen, dann gezielt ausbauen</h2>
+    <p class="lead">Drei Stufen. Sie entscheiden nach jeder Stufe, ob es weitergeht.</p>
+    <div class="g3" style="margin-top:26px">
+      <article class="card offer">
+        <span class="chip blue tag">Einstieg</span>
+        <h3>KI-Readiness-Check</h3>
+        <div class="price">490–990 €</div>
+        <div class="price-note">Richtwert, netto zzgl. USt., je nach Umfang</div>
+        <ul>
+          <li>Gespräch mit HR, Finanzen oder Compliance</li>
+          <li>Sichtung Ihrer typischen Fragen und Dokumente</li>
+          <li>Kurzer Report: Wo lohnt sich ein Rechercheagent, wo nicht?</li>
+          <li>Klare Empfehlung zu Umfang und nächstem Schritt</li>
+        </ul>
+        <a class="btn btn-ghost" href="fragebogen.html">Passt das? Fragebogen</a>
+      </article>
+      <article class="card offer">
+        <span class="chip blue tag">Team-Wissen</span>
+        <h3>Firmen-Tagesseminar „KI &amp; Vibe Coding“</h3>
+        <div class="price">1.000–1.500 €</div>
+        <div class="price-note">Richtwert pro Tag, netto zzgl. USt.</div>
+        <ul>
+          <li>Ein Tag mit Ihrem Team, praxisnah an Ihren Abläufen</li>
+          <li>Was KI-Recherche kann und wo die Grenzen liegen</li>
+          <li>Live gebaut: kleine Werkzeuge für Ihren Alltag</li>
+          <li>Umgang mit Quellen, Datenschutz und Verantwortung</li>
+        </ul>
+        <a class="btn btn-ghost" href="fragebogen.html">Termin anfragen</a>
+      </article>
+      <article class="card offer feat">
+        <span class="chip tag">Kernprojekt</span>
+        <h3>RAG-Agent-Projekt „Firmenwissen-KI“</h3>
+        <div class="price">ab 3.000 €</div>
+        <div class="price-note">Richtwert, netto zzgl. USt.; Festpreis nach Readiness-Check</div>
+        <ul>
+          <li>Eigener Rechercheagent auf Gesetzespaketen und Ihren Dokumenten</li>
+          <li>Jede Antwort mit verlinkter Fundstelle</li>
+          <li>Zielsetup: Betrieb auf EU-Servern, DSGVO-bewusst konzipiert</li>
+          <li>Einweisung Ihres Teams und Übergabe</li>
+        </ul>
+        <a class="btn btn-primary" href="fragebogen.html">Projekt besprechen</a>
+      </article>
+    </div>
+    <p class="muted" style="margin-top:16px">Alle Preise sind Richtwerte, kein verbindliches Angebot. Das konkrete Angebot erhalten Sie schriftlich nach dem Erstgespräch.</p>
+  </div>
+</section>
+
+<section class="alt" id="fuer-wen">
+  <div class="wrap">
+    <div class="rule"></div>
+    <span class="eyebrow">Passt das zu Ihnen?</span>
+    <h2>Für wen das ist und für wen nicht</h2>
+    <div class="g2" style="margin-top:24px">
+      <div class="card yes">
+        <h3><i class="fa-solid fa-circle-check" style="color:var(--em)" aria-hidden="true"></i> Passt gut, wenn …</h3>
+        <ul>
+          <li>Ihr Unternehmen 10 bis 250 Mitarbeitende hat (Mittelstand, Handwerk, Industrie, Handel, Dienstleistung, Sozialwirtschaft)</li>
+          <li>HR, Lohn, Buchhaltung, Compliance oder QM regelmäßig Antworten in Gesetzen und internen Regeln suchen</li>
+          <li>es wiederkehrende Fragen gibt, die immer wieder dieselben Kolleginnen und Kollegen beantworten</li>
+          <li>Sie Ergebnisse lieber an der Quelle prüfen, als einer Blackbox zu glauben</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3><i class="fa-solid fa-circle-xmark" style="color:#f87171" aria-hidden="true"></i> Passt nicht, wenn …</h3>
+        <ul>
+          <li>Sie verbindliche Rechts- oder Steuerberatung erwarten. Das hier ist eine Recherchehilfe und ersetzt keine Beratung.</li>
+          <li>Sie „KI für alles“ suchen, ohne konkrete Fragen und Dokumente</li>
+          <li>Sie als Privatperson eine Rechtsfrage klären möchten</li>
+          <li>Sie Coaching-, Unternehmensberatungs- oder Marketing-/Vertriebsagenturleistungen anbieten. Dafür haben wir derzeit kein Angebot.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ueber">
+  <div class="wrap">
+    <div class="g2" style="align-items:center">
+      <div>
+        <div class="rule"></div>
+        <span class="eyebrow">Wer dahintersteht</span>
+        <h2>Daniel Gereci, Domvs Avrea O.P.N GmbH</h2>
+        <p>Ich baue KI-Agenten und Vektor-Suchen (RAG) selbst, vom Datenimport bis zur Oberfläche. Den Prototyp LEX-VEKTOR, den Sie in der Demo sehen, habe ich auf Basis amtlicher Gesetzestexte entwickelt.</p>
+        <p>Sie sprechen direkt mit dem Entwickler. Kein Vertriebsteam, kein Druck: Im Erstgespräch klären wir ehrlich, ob sich ein Projekt für Sie lohnt.</p>
+      </div>
+      <div class="card">
+        <h3>Im kostenlosen Erstgespräch</h3>
+        <ul>
+          <li>besprechen wir 2–3 Ihrer echten Recherchefragen</li>
+          <li>zeige ich Ihnen den Agenten live</li>
+          <li>schätzen wir grob Aufwand und Nutzen ein</li>
+          <li>entscheiden Sie, ob ein Readiness-Check sinnvoll ist</li>
+        </ul>
+        <a class="btn btn-primary" href="fragebogen.html" style="margin-top:10px">Zum Fragebogen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="rule"></div>
+    <span class="eyebrow">FAQ</span>
+    <h2>Häufige Fragen</h2>
+    <details>
+      <summary>Ersetzt der Agent eine Rechts- oder Steuerberatung?</summary>
+      <div class="a"><p>Nein. Der Agent ist eine Recherchehilfe für Fachabteilungen. Er findet und zitiert relevante Normen und interne Regeln, ersetzt aber keine Rechts- oder Steuerberatung im Einzelfall. Für verbindliche Auskünfte bleiben Kanzlei und Steuerberatung zuständig. Mit guter Vorrecherche stellen Sie dort aber präzisere Fragen.</p></div>
+    </details>
+    <details>
+      <summary>Kann die KI sich irren?</summary>
+      <div class="a"><p>Ja. Sprachmodelle wenden Normen gelegentlich falsch an. Deshalb ist jede Aussage mit der Fundstelle verlinkt und die Antwort enthält einen Abschnitt „offene Punkte“. Die Prüfung und Entscheidung bleibt bei Ihrem Team.</p></div>
+    </details>
+    <details>
+      <summary>Wo laufen meine Daten?</summary>
+      <div class="a"><p>Für Kundenprojekte ist der Betrieb auf EU-Servern vorgesehen; das System ist DSGVO-bewusst konzipiert. Im Prototyp läuft die Suche in den Texten im Browser, an das Sprachmodell gehen nur die Frage und eine begrenzte Auswahl von Textstellen. Hosting, Auftragsverarbeitung und Zugriffsrechte legen wir im Projekt gemeinsam fest. Die öffentliche Demo ist ein Prototyp: Bitte dort keine personenbezogenen oder vertraulichen Daten eingeben.</p></div>
+    </details>
+    <details>
+      <summary>Welche Gesetze und Dokumente sind möglich?</summary>
+      <div class="a"><p>Der Prototyp enthält u. a. Arbeitsrecht (z. B. BGB-Dienstvertrag, KSchG, MuSchG, ArbZG, AGG), Steuer (AO, UStG, EStG, GoBD), Datenschutz und KI-Recht (DSGVO, BDSG, AI Act) sowie Finanzaufsichtsrecht, aus amtlichen Quellen mit Stand. Dazu kommen im Projekt Ihre eigenen Dokumente, etwa Handbücher, Richtlinien oder Betriebsvereinbarungen. Welche Formate und Mengen sinnvoll sind, klären wir im Readiness-Check.</p></div>
+    </details>
+    <details>
+      <summary>Wie aktuell sind die Gesetzestexte?</summary>
+      <div class="a"><p>Die Texte stammen aus amtlichen Quellen und tragen einen Stand. Wie oft im Projekt aktualisiert wird, vereinbaren wir mit Ihnen. Neue Gesetze, die noch nicht amtlich veröffentlicht sind, kann der Agent nicht kennen.</p></div>
+    </details>
+    <details>
+      <summary>Was kostet das und wie lange dauert es?</summary>
+      <div class="a"><p>Richtwerte: Readiness-Check 490–990 €, Tagesseminar 1.000–1.500 €, RAG-Agent-Projekt ab 3.000 € (jeweils netto). Dauer und Festpreis hängen von Dokumentenmenge und Anforderungen ab und stehen nach dem Readiness-Check schriftlich fest.</p></div>
+    </details>
+    <details>
+      <summary>Was passiert nach dem Fragebogen?</summary>
+      <div class="a"><p>Sie werden direkt zum Buchungskalender (Calendly) weitergeleitet. Name, E-Mail und eine Zusammenfassung Ihrer Antworten werden dabei ins Buchungsformular übernommen, damit Sie nichts doppelt eintippen. Auf dieser Seite wird nichts gespeichert.</p></div>
+    </details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Nächster Schritt</span>
+      <h2>Finden Sie in 2 Minuten heraus, ob ein Rechercheagent zu Ihrem Team passt.</h2>
+      <p class="lead" style="margin:0 auto 22px">Kurzer Fragebogen, danach wählen Sie direkt einen Termin für das kostenlose Erstgespräch.</p>
+      <a class="btn btn-primary" href="fragebogen.html"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Zum Fragebogen</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="notice" style="margin-bottom:24px">
+      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      <p style="margin:0">Hinweis: Das beschriebene System ist eine Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung (Rechtsdienstleistungsgesetz). Laufzeiten stammen aus vier aufgezeichneten Demo-Läufen und sind keine Zusage. Beispielrechnungen sind als Schätzung gekennzeichnet.</p>
+    </div>
+    <div class="row">
+      <div>© 2026 Domvs Avrea O.P.N GmbH, Düsseldorf · Ansprechpartner: Daniel Gereci</div>
+      <nav aria-label="Rechtliches">
+        <a href="https://domusaurea.replit.app/impressum" rel="noopener">Impressum</a>
+        <a href="https://domusaurea.replit.app/datenschutz" rel="noopener">Datenschutz</a>
+        <a href="https://domusaurea.replit.app/agb" rel="noopener">AGB</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta" aria-hidden="true"><a class="btn btn-primary" href="fragebogen.html" tabindex="-1"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Fragebogen &amp; Termin</a></div>
+<script>
+// UTM-Parameter der Anzeige an den Fragebogen weiterreichen (keine Cookies, kein Tracking-Skript)
+(function(){var m=document.getElementById('mcta'),h=document.querySelector('.hero .cta-row');if('IntersectionObserver' in window&&m&&h){new IntersectionObserver(function(e){var s=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;m.classList.toggle('show',s);m.setAttribute('aria-hidden',s?'false':'true');m.querySelector('a').tabIndex=s?0:-1;}).observe(h);}})();
+(function(){var q=location.search;if(!/utm_/.test(q))return;document.querySelectorAll('a[href="fragebogen.html"]').forEach(function(a){a.href='fragebogen.html'+q;});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEX-VEKTOR für HR: Arbeitsrecht in Sekunden recherchiert</title>
+<meta name="description" content="Kündigung, Mutterschutz, Arbeitszeit, Urlaub: LEX-VEKTOR findet die einschlägigen Normen und liefert eine belegte Antwort. Recherchehilfe für Personalabteilungen.">
+<meta name="robots" content="noindex, nofollow"><!-- Entwurf: vor Go-live entfernen -->
+<meta name="theme-color" content="#050510">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#050510;--bg2:#0a0a1a;--card:#0e0e22;--line:rgba(96,165,250,.18);--blue:#3b82f6;--blue2:#60a5fa;--em:#10b981;--em2:#34d399;--tx:#f1f5f9;--tx2:#cbd5e1;--mut:#94a3b8;--amber:#fbbf24;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--tx2);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 80% -10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(16,185,129,.08),transparent 60%)}
+h1,h2,h3,.brand{font-family:Orbitron,"Segoe UI",system-ui,sans-serif;color:var(--tx);letter-spacing:.01em;line-height:1.2}
+h1{font-size:clamp(1.85rem,4.2vw,3.1rem);margin:.4em 0 .5em;font-weight:800}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6em;font-weight:700}
+h3{font-size:1.08rem;margin:0 0 .5em;font-weight:700}
+p{margin:0 0 1em}a{color:var(--blue2)}a:hover{color:#93c5fd}
+strong{color:var(--tx)}
+:focus-visible{outline:3px solid var(--em2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--em);color:#04120d;padding:.6em 1em;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(5,5,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--tx);white-space:nowrap}
+.brand span{color:var(--blue2)}.brand small{font-family:Inter,sans-serif;font-weight:500;color:var(--mut);font-size:.72rem;margin-left:.5em;letter-spacing:0}
+nav.main{margin-left:auto;display:flex;gap:20px;align-items:center}
+nav.main a{color:var(--tx2);text-decoration:none;font-size:.93rem}nav.main a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.8em 1.25em;border-radius:10px;font-weight:700;text-decoration:none;font-size:1rem;line-height:1.2;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:linear-gradient(135deg,#2563eb,var(--blue));color:#fff!important;box-shadow:0 8px 24px rgba(59,130,246,.28)}
+.btn-p:hover{background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.btn-s{border-color:var(--blue);color:var(--blue2)!important;background:transparent}
+.btn-s:hover{background:rgba(59,130,246,.12)}
+.btn-sm{padding:.55em .95em;font-size:.9rem}
+section{padding:72px 0}
+.hero{padding:64px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--em2)}
+.lead{font-size:1.15rem;color:var(--tx2);max-width:40em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:1.6em 0 1em}
+.note{font-size:.86rem;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:.45em;font-size:.82rem;padding:.35em .75em;border-radius:999px;border:1px solid var(--line);background:rgba(59,130,246,.08);color:var(--tx2)}
+.chip.em{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.08);color:#a7f3d0}
+.answer{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.answer .q{font-size:.95rem;color:var(--tx);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.answer .q b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.answer .meta{color:var(--em2);font-size:.86rem;font-weight:600;margin-bottom:12px}
+.answer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.answer li{font-size:.92rem;border-left:3px solid var(--blue);padding:2px 0 2px 12px}
+.norm{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#bfdbfe;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.3);border-radius:6px;padding:.08em .45em;margin-right:.35em;white-space:nowrap}
+.alt{background:var(--bg2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
+.story .when{font-family:Orbitron,sans-serif;color:var(--blue2);font-size:.9rem;margin-bottom:.5em}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.qs li i{color:var(--blue2);margin-right:.5em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.col{border-radius:var(--r);padding:26px;border:1px solid}
+.col.old{background:rgba(251,191,36,.04);border-color:rgba(251,191,36,.22)}
+.col.new{background:rgba(16,185,129,.05);border-color:rgba(16,185,129,.3)}
+.col h3 i{margin-right:.4em}.col.old h3{color:#fde68a}.col.new h3{color:#a7f3d0}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.col li{display:flex;gap:.7em}.col li i{margin-top:.35em;flex:none}
+.col.old li i{color:var(--amber)}.col.new li i{color:var(--em2)}
+.video{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}
+.vbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.fact .norm{margin-bottom:.8em;font-size:.85rem}
+.fact p{margin:0;font-size:.97rem}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;align-content:start}
+.form label{display:block;font-size:.85rem;color:var(--tx2);margin-bottom:6px}
+.form input{width:100%;background:#060614;border:1px solid rgba(148,163,184,.35);border-radius:8px;color:var(--tx);font:inherit;padding:.55em .7em}
+.result{border-radius:var(--r);padding:24px 26px;border:1px solid rgba(16,185,129,.35);background:linear-gradient(160deg,rgba(16,185,129,.1),rgba(59,130,246,.06))}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#04120d;background:var(--amber);border-radius:6px;padding:.25em .6em;margin-bottom:.8em}
+.big{font-family:Orbitron,sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--em2);font-weight:800;line-height:1.1;margin:.2em 0 .3em}
+.rows{display:grid;gap:6px;font-size:.95rem;margin:.6em 0 1em}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(148,163,184,.2);padding-bottom:4px}
+.rows b{color:var(--tx);font-weight:600;white-space:nowrap}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.box.warn{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.04)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:Orbitron,sans-serif;font-weight:800;color:var(--bg);background:var(--blue2);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+.cta{text-align:center;background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(16,185,129,.1));border:1px solid var(--line);border-radius:20px;padding:44px 26px}
+.cta .ctas{justify-content:center}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--tx);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue2);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details>div{padding:0 20px 16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-decoration:none;color:var(--tx2);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue2);transform:translateY(-2px);color:var(--tx2)}
+.card .ic{font-size:1.5rem;color:var(--blue2);margin-bottom:12px}
+.card .go{margin-top:auto;color:var(--blue2);font-weight:700;padding-top:10px}
+footer{border-top:1px solid var(--line);padding:36px 0 44px;font-size:.88rem;color:var(--mut);background:var(--bg2)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer a{color:var(--tx2)}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer h3{font-size:.85rem;color:var(--tx);margin-bottom:.7em}
+.muted{color:var(--mut)}
+.center{text-align:center}.mx{max-width:760px;margin-left:auto;margin-right:auto}
+@media (max-width:960px){
+ .hero .grid,.scen,.video,.calc,.own{grid-template-columns:1fr;gap:28px}
+ .facts,.steps,.cards{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr}
+ nav.main a:not(.btn){display:none}
+}
+@media (max-width:640px){
+ body{font-size:16px}section{padding:52px 0}.hero{padding:36px 0 40px}
+ .vs{grid-template-columns:1fr}.form{grid-template-columns:1fr}
+ .brand small{display:none}.ctas .btn{width:100%;justify-content:center}
+ .col,.story,.box,.result{padding:20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="LEX-VEKTOR – Übersicht">LEX<span>-</span>VEKTOR<small>by Domvs Avrea</small></a>
+<nav class="main" aria-label="Hauptnavigation"><a href="#szenario">Szenario</a><a href="#demo">Demo</a><a href="#nutzen">Nutzen</a><a href="#faq">FAQ</a>
+<a class="btn btn-p btn-sm" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Erstgespräch <span class="sr">buchen</span></a></nav>
+</div></header>
+<main id="inhalt">
+<section class="hero"><div class="wrap grid">
+<div>
+<span class="eyebrow"><i class="fa-solid fa-users" aria-hidden="true"></i> Für Personalabteilungen &amp; HR</span>
+<h1>Arbeitsrechtsfrage auf dem Tisch? Die Fundstelle in Sekunden statt Suche über Stunden.</h1>
+<p class="lead">Kündigung, Mutterschutz, Arbeitszeit, Urlaub: LEX-VEKTOR durchsucht die einschlägigen Gesetze und liefert eine strukturierte Antwort, in der jede Aussage auf die Norm verlinkt ist. Sie prüfen nach, statt zu suchen.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch</a>
+<a class="btn btn-s" href="#demo"><i class="fa-solid fa-play" aria-hidden="true"></i> Demo ansehen (ca. 1 Min.)</a>
+</div>
+<span class="chip em"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung</span>
+</div>
+<aside class="answer" aria-label="Auszug aus der Demo-Antwort">
+<div class="q"><b>Frage aus der Demo</b>„Eine Mitarbeiterin in der Probezeit hat uns mitgeteilt, dass sie schwanger ist. Wir wollten ihr eigentlich kündigen. Dürfen wir das noch?“</div>
+<div class="meta"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Antwort in 12 s · 10 Normen geprüft · Zitate verlinkt</div>
+<ul><li><span class="norm">§ 17 MuSchG</span>Kündigung unzulässig, auch in der Probezeit</li><li><span class="norm">§ 17 Abs. 1 S. 1</span>2-Wochen-Frist für die Mitteilung</li><li><span class="norm">§ 17 Abs. 2</span>Ausnahme nur mit behördlicher Zulassung</li></ul>
+</aside>
+</div></section>
+
+<section id="szenario" class="alt"><div class="wrap scen">
+<div><span class="eyebrow"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Das Alltags-Szenario</span>
+<h2>Dienstagmorgen in der Personalabteilung</h2>
+<div class="story"><p class="when">Dienstag, 8:40 Uhr</p><p>Die Teamleitung ruft an: Eine Mitarbeiterin in der Probezeit hat gerade mitgeteilt, dass sie schwanger ist. Die Kündigung war eigentlich schon vorbereitet.</p><p>Darf das Unternehmen noch kündigen? Spielt die Probezeit eine Rolle? Und was gilt, wenn das Schreiben schon unterwegs ist?</p><p style="margin:0">Die Antwort wird <strong>heute</strong> gebraucht, nicht erst nach dem Rückruf der Kanzlei.</p></div></div>
+<div><h3 style="margin-top:2.4em">Solche Fragen kommen in HR ständig</h3><ul class="qs"><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Wie viele Stunden darf jemand pro Tag arbeiten, und ab wann ist eine Pause Pflicht?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Verfällt nicht genommener Urlaub zum Jahresende?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Welche Kündigungsfrist gilt in der Probezeit?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Was muss nach dem Nachweisgesetz schriftlich im Arbeitsvertrag stehen?</li></ul>
+<p class="note" style="margin-top:12px">Beispielfragen zur Orientierung, nicht Teil des Demo-Videos. Das Arbeitsrecht-Paket umfasst 15 Gesetze mit 561 Normen, u. a. BGB §§ 611–630, KSchG, ArbZG, BUrlG, MuSchG, TzBfG, NachwG, EntgFG, AGG, MiLoG und BetrVG (amtliche Quellen, Stand bis 30.11.2026).</p></div>
+</div></section>
+
+<section id="vergleich"><div class="wrap">
+<h2 class="center">Bisher vs. mit LEX-VEKTOR</h2>
+<div class="vs">
+<div class="col old"><h3><i class="fa-solid fa-book" aria-hidden="true"></i>Bisher</h3><ul><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Gesetzestexte, Ratgeberseiten und Foren durchsuchen, oft 30–60 Minuten je Frage (Schätzung)</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Unsicher, ob die gefundene Quelle noch aktuell ist</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Rückfrage bei der Kanzlei, auch für Fragen, die sich schnell klären ließen</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Das Ergebnis steckt im Kopf einer Person und ist schwer nachvollziehbar</span></li></ul></div>
+<div class="col new"><h3><i class="fa-solid fa-bolt" aria-hidden="true"></i>Mit LEX-VEKTOR</h3><ul><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Frage in normalen Worten eintippen, wie man sie einer Kollegin stellen würde</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Im Demo-Lauf lag die Antwort nach rund 12 Sekunden vor</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Kurzantwort, Rechtsgrundlagen, Ausnahmen und offene Punkte in fester Struktur</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Jedes Zitat ist anklickbar: Sie sehen sofort den Gesetzeswortlaut</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Wenn die Kanzlei doch gebraucht wird: Sie kommen mit der richtigen Norm statt mit einer offenen Frage</span></li></ul></div>
+</div>
+<p class="note center" style="margin-top:14px">Zeitangaben zur bisherigen Recherche sind Schätzungen. Die Antwortzeit stammt aus dem Demo-Lauf und kann je nach Frage abweichen.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap video">
+<div><div class="vbox"><video controls preload="metadata" playsinline poster="data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//Z" aria-describedby="vdesc" title="LEX-VEKTOR Demo: Kündigung in der Schwangerschaft">
+<source src="../DEMO-VIDEOS/LEX-VEKTOR-Demo-hr-arbeitsrecht.mp4" type="video/mp4">
+Ihr Browser kann dieses Video nicht abspielen. <a href="../DEMO-VIDEOS/LEX-VEKTOR-Demo-hr-arbeitsrecht.mp4">Video herunterladen (MP4)</a>.
+</video></div></div>
+<div><span class="eyebrow"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Demo-Video · ca. 1 Min.</span>
+<h2>Kündigung in der Schwangerschaft</h2>
+<p id="vdesc">Im Video wird die Frage zur Kündigung einer schwangeren Mitarbeiterin in der Probezeit gestellt. LEX-VEKTOR prüft 10 Normen und antwortet nach rund 12 Sekunden mit verlinkten Fundstellen im Mutterschutzgesetz.</p>
+<p class="note">Das Video zeigt einen echten Lauf, ohne Ton. Die wichtigsten Inhalte der Antwort stehen unten als Text.</p>
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Live-Demo im Erstgespräch</a>
+</div></div></section>
+
+<section id="antwort"><div class="wrap">
+<span class="eyebrow"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Was die Antwort enthält</span>
+<h2>Kurzantwort, Rechtsgrundlagen, Ausnahmen, offene Punkte</h2>
+<p class="lead">Drei Kernaussagen aus der Demo-Antwort, jeweils mit der Norm, auf die sie sich stützt:</p>
+<div class="facts"><div class="fact"><span class="norm">§ 17 Abs. 1 Satz 1 MuSchG</span><p>Die Kündigung ist unzulässig, wenn dem Arbeitgeber die Schwangerschaft bekannt ist oder sie ihm <strong>innerhalb von zwei Wochen nach Zugang der Kündigung</strong> mitgeteilt wird. Das gilt auch in der Probezeit.</p></div><div class="fact"><span class="norm">§ 17 Abs. 1 Satz 3 MuSchG</span><p>Das Verbot erfasst auch <strong>Vorbereitungsmaßnahmen</strong> des Arbeitgebers für eine Kündigung.</p></div><div class="fact"><span class="norm">§ 17 Abs. 2 MuSchG</span><p>Eine Ausnahme ist nur möglich, wenn die oberste Landesbehörde (oder eine von ihr bestimmte Stelle) die Kündigung in besonderen Fällen <strong>ausdrücklich für zulässig erklärt</strong>. Die Kündigung muss dann schriftlich erfolgen und den Grund nennen.</p></div></div>
+<div class="box" style="margin-top:22px"><p style="margin:0"><strong>Offene Punkte nennt die Antwort ausdrücklich</strong>, zum Beispiel, dass das Gesetz keine konkreten Kriterien für die „besonderen Fälle“ einer behördlichen Ausnahme festlegt. Genau an dieser Stelle lohnt sich dann die Rückfrage bei Fachanwältin oder Fachanwalt.</p></div>
+<p class="note" style="margin-top:12px">Sinngemäße, gekürzte Wiedergabe aus der Demo-Antwort. Maßgeblich ist der verlinkte Gesetzeswortlaut.</p>
+</div></section>
+<section id="nutzen" class="alt"><div class="wrap">
+<span class="eyebrow"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Nutzen</span>
+<h2>Was das in Ihrem Alltag bedeuten kann</h2>
+<p class="lead">Angenommen, in Ihrer Personalabteilung fallen pro Woche zehn Fragen an, für die bisher jemand im Gesetz oder im Netz suchen muss:</p>
+<div class="calc">
+<form class="form" id="calcform" onsubmit="return false" aria-label="Beispielrechnung anpassen">
+<div><label for="c-n">Rechercheintensive Fragen pro Woche</label><input id="c-n" type="number" min="0" step="1" value="10" inputmode="numeric"></div>
+<div><label for="c-m">Minuten Suche je Frage bisher</label><input id="c-m" type="number" min="0" step="5" value="30" inputmode="numeric"></div>
+<div><label for="c-k">Minuten je Frage mit LEX-VEKTOR inkl. Quellenprüfung</label><input id="c-k" type="number" min="0" step="1" value="5" inputmode="numeric"></div>
+<div><label for="c-r">Interner Stundensatz in €</label><input id="c-r" type="number" min="0" step="5" value="60" inputmode="numeric"></div>
+<p class="note" style="grid-column:1/-1;margin:0">Alle Werte sind Annahmen. Setzen Sie Ihre eigenen Zahlen ein.</p>
+</form>
+<div class="result" aria-live="polite">
+<span class="tag">Beispielrechnung · Schätzung</span>
+<div class="rows">
+<div><span>Suchzeit bisher (10 × 30 Min. × 60 €/Std.)</span><b id="o-gross">300 €</b></div>
+<div><span>Eingesparte Zeit pro Woche (nach Prüfzeit)</span><b id="o-h">–</b></div>
+<div><span>Hochgerechnet auf 45 Arbeitswochen</span><b id="o-year">–</b></div>
+</div>
+<p style="margin:0" class="muted">Eingesparte Arbeitszeit pro Woche:</p>
+<p class="big" id="o-eur">≈ 250 €</p>
+<p class="note" style="margin:0">Rechenbeispiel mit Annahmen, keine Garantie. Die bisherige Suchzeit ist eine Schätzung (30–60 Min. je nach Frage); die Antwortzeit im Demo-Video wurde gemessen. Laufende KI-Kosten pro Frage liegen nach unserer Schätzung im Cent-Bereich und sind hier nicht abgezogen.</p>
+</div></div></div></section>
+<section id="eigene-dokumente"><div class="wrap own">
+<div><span class="eyebrow"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Auch mit Ihren eigenen Dokumenten</span>
+<h2>Gesetz plus Ihre internen Regeln in einer Suche</h2>
+<p>Gesetze sind nur die halbe Wahrheit. Oft entscheidet, was in Ihrer Betriebsvereinbarung oder im Arbeitsvertrag steht. In einem Projekt binden wir Ihre internen Dokumente ein, damit die Antwort beides zeigt: was das Gesetz verlangt und was bei Ihnen geregelt ist, jeweils mit Fundstelle.</p>
+<div class="docs"><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Betriebsvereinbarungen</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Arbeitsvertrags-Muster</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Mitarbeiterhandbuch</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Tarifvertrag</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Homeoffice-Richtlinie</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Urlaubs- und Arbeitszeitregelungen</span></div></div>
+<div class="box warn"><h3><i class="fa-solid fa-shield-halved" aria-hidden="true" style="color:var(--amber);margin-right:.4em"></i>Ehrlich zum Datenschutz</h3>
+<p>Die öffentliche Demo nutzt aktuell einen Vermittlungsserver in den USA und ist <strong>nicht für personenbezogene oder vertrauliche Daten</strong> gedacht.</p>
+<p style="margin:0">Für Kundenprojekte mit eigenen Dokumenten ist als Zielarchitektur ein Betrieb auf <strong>EU-Servern</strong> vorgesehen; Details stimmen wir vor Projektstart mit Ihnen ab.</p></div>
+</div></section>
+<section id="kontakt" class="alt"><div class="wrap">
+<h2 class="center">So kommen Sie zu Ihrer eigenen Arbeitsrechts-Recherche</h2>
+<div class="steps">
+<div class="step"><h3>Erstgespräch</h3><p style="margin:0">Kostenlos und unverbindlich: Wir schauen, welche Fragen bei Ihnen regelmäßig anfallen und ob sich der Einsatz lohnt.</p></div>
+<div class="step"><h3>Umfang festlegen</h3><p style="margin:0">Welche Gesetze, welche internen Dokumente, wer nutzt es? Danach erhalten Sie ein Festpreis-Angebot.</p></div>
+<div class="step"><h3>Pilot mit Ihren Dokumenten</h3><p style="margin:0">Sie testen mit echten Fragen aus Ihrem Alltag und entscheiden dann über den weiteren Einsatz.</p></div>
+</div>
+<div class="cta" style="margin-top:36px">
+<h2>Lohnt sich das für Ihr Team?</h2>
+<p class="mx">Finden Sie es in einem kostenlosen Erstgespräch heraus, oder beantworten Sie vorab ein paar kurze Fragen.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch buchen</a>
+<a class="btn btn-s" href="../FUNNEL/index.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Kurz-Fragebogen ausfüllen</a>
+</div>
+<p class="note" style="margin:0">Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung.</p>
+</div></div></section>
+<section id="faq"><div class="wrap mx faq"><h2 class="center">Häufige Fragen</h2>
+<details><summary>Was passiert mit unseren Daten?</summary><div><p>Gesetzestexte und Suchindex stecken in der Anwendung selbst, die Suche nach passenden Normen läuft lokal im Browser. An das Sprachmodell gehen nur Ihre Frage und eine begrenzte Auswahl gefundener Normtexte (höchstens 20 pro Anfrage). Ein eingebautes Datenfluss-Panel zeigt jeden ausgehenden Request mit Inhalt und Größe.</p><p><strong>Wichtig:</strong> Die hier gezeigte Demo läuft derzeit über einen Vermittlungsserver in den USA. Geben Sie dort deshalb keine personenbezogenen oder vertraulichen Daten ein. Für Kundenprojekte ist als Zielarchitektur ein Betrieb auf Servern in der EU vorgesehen; die konkrete Konfiguration für Ihre Daten legen wir im Projekt gemeinsam mit Ihnen bzw. Ihrem Datenschutzbeauftragten fest.</p></div></details>
+<details><summary>Was kostet das?</summary><div><p>Das Erstgespräch ist kostenlos und unverbindlich. Für ein Projekt mit Ihren eigenen Dokumenten erhalten Sie anschließend ein Festpreis-Angebot, das sich nach Umfang und Dokumentenmenge richtet. Die laufenden KI-Kosten pro Frage liegen nach unserer Schätzung im Cent-Bereich, abhängig vom gewählten Modell.</p></div></details>
+<details><summary>Wie genau sind die Antworten?</summary><div><p>Die Antwort stützt sich auf die gefundenen Normtexte, jedes Zitat ist verlinkt und zeigt den Wortlaut. Trotzdem kann ein Sprachmodell eine Norm falsch einordnen oder etwas übersehen; das haben wir in eigenen Tests auch beobachtet. Prüfen Sie deshalb vor jeder Entscheidung die verlinkte Fundstelle, besonders bei Fristen, Stichtagen und Übergangsregeln. Kommentarliteratur und Rechtsprechung sind in den gezeigten Paketen nicht enthalten.</p><p>Gesetzesstand der Demo: amtliche Quellen bis 30.11.2026.</p></div></details>
+<details><summary>Ersetzt LEX-VEKTOR die Rechts- oder Steuerberatung?</summary><div><p>Nein. LEX-VEKTOR ist eine <strong>Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung</strong>. Es hilft Ihnen, die einschlägige Norm schneller zu finden und Fragen an Ihre Fachanwältin oder Ihren Fachanwalt für Arbeitsrecht gezielter zu stellen. Die verbindliche Einschätzung im Einzelfall bleibt bei den dafür zugelassenen Berufen.</p></div></details>
+<details><summary>Können wir eigene Dokumente einbinden?</summary><div><p>Ja, das ist der eigentliche Projektkern: Ihre internen Regelungen werden zusammen mit den Gesetzen durchsuchbar. Welche Formate und Ablageorte sinnvoll sind, klären wir im Erstgespräch.</p></div></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><p class="brand" style="margin:0 0 .6em">LEX<span>-</span>VEKTOR</p>
+<p>Ein Angebot der Domvs Avrea O.P.N GmbH, Düsseldorf.</p>
+<p>LEX-VEKTOR ist eine Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung im Einzelfall.</p>
+<p class="muted">Alle Zeit- und Kostenangaben auf dieser Seite sind Schätzungen bzw. Beispielrechnungen, sofern nicht als gemessen gekennzeichnet.</p></div>
+<div><h3>Anwendungsfälle</h3><ul>
+<li><a href="hr.html">HR &amp; Arbeitsrecht</a></li><li><a href="steuer.html">Buchhaltung &amp; Steuer</a></li><li><a href="ki-compliance.html">KI-Compliance</a></li><li><a href="index.html">Übersicht</a></li></ul></div>
+<div><h3>Rechtliches &amp; Kontakt</h3><ul>
+<!-- TODO: Impressum-/Datenschutz-URL vor Go-live verifizieren -->
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Impressum</a></li>
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Datenschutz</a></li>
+<li><a href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Kostenloses Erstgespräch buchen</a></li>
+<li><a href="../FUNNEL/index.html">Kurz-Fragebogen</a></li></ul>
+<p style="margin-top:1em">© 2026 Domvs Avrea O.P.N GmbH</p></div>
+</div></footer>
+<script>
+(function(){
+  var f=document.getElementById('calcform'); if(!f) return;
+  var nf=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
+  var nf1=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+  function v(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>=0?x:0;}
+  function upd(){
+    var n=v('c-n'),m=v('c-m'),k=v('c-k'),r=v('c-r');
+    var saveMin=Math.max(0,n*(m-k)), h=saveMin/60, eur=h*r;
+    document.getElementById('o-gross').textContent=nf.format(n*m/60*r)+' €';
+    document.getElementById('o-h').textContent=nf1.format(h)+' Std.';
+    document.getElementById('o-eur').textContent='≈ '+nf.format(eur)+' €';
+    document.getElementById('o-year').textContent='≈ '+nf.format(eur*45)+' €';
+  }
+  f.addEventListener('input',upd); upd();
+})();
+</script>
+</body>
+</html>

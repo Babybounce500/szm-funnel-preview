@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEX-VEKTOR für Buchhaltung: E-Rechnung, Aufbewahrung und GoBD</title>
+<meta name="description" content="E-Rechnung, Aufbewahrungsfristen, GoBD: LEX-VEKTOR findet Paragrafen und Randziffern und liefert eine belegte Antwort. Recherchehilfe für Buchhaltung und Finanzabteilung.">
+<meta name="robots" content="noindex, nofollow"><!-- Entwurf: vor Go-live entfernen -->
+<meta name="theme-color" content="#050510">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#050510;--bg2:#0a0a1a;--card:#0e0e22;--line:rgba(96,165,250,.18);--blue:#3b82f6;--blue2:#60a5fa;--em:#10b981;--em2:#34d399;--tx:#f1f5f9;--tx2:#cbd5e1;--mut:#94a3b8;--amber:#fbbf24;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--tx2);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 80% -10%,rgba(59,130,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(16,185,129,.08),transparent 60%)}
+h1,h2,h3,.brand{font-family:Orbitron,"Segoe UI",system-ui,sans-serif;color:var(--tx);letter-spacing:.01em;line-height:1.2}
+h1{font-size:clamp(1.85rem,4.2vw,3.1rem);margin:.4em 0 .5em;font-weight:800}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6em;font-weight:700}
+h3{font-size:1.08rem;margin:0 0 .5em;font-weight:700}
+p{margin:0 0 1em}a{color:var(--blue2)}a:hover{color:#93c5fd}
+strong{color:var(--tx)}
+:focus-visible{outline:3px solid var(--em2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--em);color:#04120d;padding:.6em 1em;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(5,5,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--tx);white-space:nowrap}
+.brand span{color:var(--blue2)}.brand small{font-family:Inter,sans-serif;font-weight:500;color:var(--mut);font-size:.72rem;margin-left:.5em;letter-spacing:0}
+nav.main{margin-left:auto;display:flex;gap:20px;align-items:center}
+nav.main a{color:var(--tx2);text-decoration:none;font-size:.93rem}nav.main a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.8em 1.25em;border-radius:10px;font-weight:700;text-decoration:none;font-size:1rem;line-height:1.2;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:linear-gradient(135deg,#2563eb,var(--blue));color:#fff!important;box-shadow:0 8px 24px rgba(59,130,246,.28)}
+.btn-p:hover{background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.btn-s{border-color:var(--blue);color:var(--blue2)!important;background:transparent}
+.btn-s:hover{background:rgba(59,130,246,.12)}
+.btn-sm{padding:.55em .95em;font-size:.9rem}
+section{padding:72px 0}
+.hero{padding:64px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--em2)}
+.lead{font-size:1.15rem;color:var(--tx2);max-width:40em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:1.6em 0 1em}
+.note{font-size:.86rem;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:.45em;font-size:.82rem;padding:.35em .75em;border-radius:999px;border:1px solid var(--line);background:rgba(59,130,246,.08);color:var(--tx2)}
+.chip.em{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.08);color:#a7f3d0}
+.answer{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.answer .q{font-size:.95rem;color:var(--tx);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.answer .q b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.answer .meta{color:var(--em2);font-size:.86rem;font-weight:600;margin-bottom:12px}
+.answer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.answer li{font-size:.92rem;border-left:3px solid var(--blue);padding:2px 0 2px 12px}
+.norm{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#bfdbfe;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.3);border-radius:6px;padding:.08em .45em;margin-right:.35em;white-space:nowrap}
+.alt{background:var(--bg2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
+.story .when{font-family:Orbitron,sans-serif;color:var(--blue2);font-size:.9rem;margin-bottom:.5em}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.qs li i{color:var(--blue2);margin-right:.5em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.col{border-radius:var(--r);padding:26px;border:1px solid}
+.col.old{background:rgba(251,191,36,.04);border-color:rgba(251,191,36,.22)}
+.col.new{background:rgba(16,185,129,.05);border-color:rgba(16,185,129,.3)}
+.col h3 i{margin-right:.4em}.col.old h3{color:#fde68a}.col.new h3{color:#a7f3d0}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.col li{display:flex;gap:.7em}.col li i{margin-top:.35em;flex:none}
+.col.old li i{color:var(--amber)}.col.new li i{color:var(--em2)}
+.video{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}
+.vbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.fact .norm{margin-bottom:.8em;font-size:.85rem}
+.fact p{margin:0;font-size:.97rem}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;align-content:start}
+.form label{display:block;font-size:.85rem;color:var(--tx2);margin-bottom:6px}
+.form input{width:100%;background:#060614;border:1px solid rgba(148,163,184,.35);border-radius:8px;color:var(--tx);font:inherit;padding:.55em .7em}
+.result{border-radius:var(--r);padding:24px 26px;border:1px solid rgba(16,185,129,.35);background:linear-gradient(160deg,rgba(16,185,129,.1),rgba(59,130,246,.06))}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#04120d;background:var(--amber);border-radius:6px;padding:.25em .6em;margin-bottom:.8em}
+.big{font-family:Orbitron,sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--em2);font-weight:800;line-height:1.1;margin:.2em 0 .3em}
+.rows{display:grid;gap:6px;font-size:.95rem;margin:.6em 0 1em}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(148,163,184,.2);padding-bottom:4px}
+.rows b{color:var(--tx);font-weight:600;white-space:nowrap}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.box.warn{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.04)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s;margin-top:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:Orbitron,sans-serif;font-weight:800;color:var(--bg);background:var(--blue2);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+.cta{text-align:center;background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(16,185,129,.1));border:1px solid var(--line);border-radius:20px;padding:44px 26px}
+.cta .ctas{justify-content:center}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;color:var(--tx);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue2);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details>div{padding:0 20px 16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-decoration:none;color:var(--tx2);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue2);transform:translateY(-2px);color:var(--tx2)}
+.card .ic{font-size:1.5rem;color:var(--blue2);margin-bottom:12px}
+.card .go{margin-top:auto;color:var(--blue2);font-weight:700;padding-top:10px}
+footer{border-top:1px solid var(--line);padding:36px 0 44px;font-size:.88rem;color:var(--mut);background:var(--bg2)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer a{color:var(--tx2)}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer h3{font-size:.85rem;color:var(--tx);margin-bottom:.7em}
+.muted{color:var(--mut)}
+.center{text-align:center}.mx{max-width:760px;margin-left:auto;margin-right:auto}
+@media (max-width:960px){
+ .hero .grid,.scen,.video,.calc,.own{grid-template-columns:1fr;gap:28px}
+ .facts,.steps,.cards{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr}
+ nav.main a:not(.btn){display:none}
+}
+@media (max-width:640px){
+ body{font-size:16px}section{padding:52px 0}.hero{padding:36px 0 40px}
+ .vs{grid-template-columns:1fr}.form{grid-template-columns:1fr}
+ .brand small{display:none}.ctas .btn{width:100%;justify-content:center}
+ .col,.story,.box,.result{padding:20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="LEX-VEKTOR – Übersicht">LEX<span>-</span>VEKTOR<small>by Domvs Avrea</small></a>
+<nav class="main" aria-label="Hauptnavigation"><a href="#szenario">Szenario</a><a href="#demo">Demo</a><a href="#nutzen">Nutzen</a><a href="#faq">FAQ</a>
+<a class="btn btn-p btn-sm" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Erstgespräch <span class="sr">buchen</span></a></nav>
+</div></header>
+<main id="inhalt">
+<section class="hero"><div class="wrap grid">
+<div>
+<span class="eyebrow"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Für Buchhaltung &amp; Finanzabteilung</span>
+<h1>E-Rechnung, Aufbewahrung, GoBD: die richtige Randziffer in Sekunden statt in der Akte.</h1>
+<p class="lead">LEX-VEKTOR durchsucht AO, UStG, HGB und die GoBD und beantwortet Ihre Praxisfrage mit verlinkten Paragrafen und Randziffern. Sie prüfen die Fundstelle, statt sie zu suchen.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch</a>
+<a class="btn btn-s" href="#demo"><i class="fa-solid fa-play" aria-hidden="true"></i> Demo ansehen (ca. 1 Min.)</a>
+</div>
+<span class="chip em"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung</span>
+</div>
+<aside class="answer" aria-label="Auszug aus der Demo-Antwort">
+<div class="q"><b>Frage aus der Demo</b>„Wir bekommen jetzt E-Rechnungen im ZUGFeRD-Format. Wie lange und in welcher Form müssen wir die aufbewahren? Reicht das PDF?“</div>
+<div class="meta"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Antwort in ca. 14 s · 13 Normen geprüft · 8 zitiert</div>
+<ul><li><span class="norm">§ 14b UStG</span>8 Jahre Aufbewahrung</li><li><span class="norm">GoBD Rz. 119/131</span>Format &amp; maschinelle Auswertbarkeit</li><li><span class="norm">§ 147 AO</span>Frist, Form und Lesbarkeit</li></ul>
+</aside>
+</div></section>
+
+<section id="szenario" class="alt"><div class="wrap scen">
+<div><span class="eyebrow"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Das Alltags-Szenario</span>
+<h2>Montagmorgen in der Buchhaltung</h2>
+<div class="story"><p class="when">Montag, 9:15 Uhr</p><p>Seit 2025 müssen Unternehmen im Inland E-Rechnungen empfangen können. Die ersten Lieferanten schicken jetzt ZUGFeRD-Dateien: ein PDF mit eingebetteter XML-Datei.</p><p>Die Kollegin fragt: Reicht es, das PDF abzulegen? Wie lange müssen wir das aufheben? Und was passiert mit der XML-Datei?</p><p style="margin:0">Eine falsche Ablage fällt oft erst bei der nächsten Betriebsprüfung auf.</p></div></div>
+<div><h3 style="margin-top:2.4em">Typische Fragen aus Buchhaltung und Finanzen</h3><ul class="qs"><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Welche Pflichtangaben muss eine Rechnung enthalten?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Bis zu welchem Betrag gilt eine Kleinbetragsrechnung?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Was gehört nach GoBD in eine Verfahrensdokumentation?</li><li><i class="fa-regular fa-comment" aria-hidden="true"></i>Dürfen Papierbelege nach dem Scannen vernichtet werden?</li></ul>
+<p class="note" style="margin-top:12px">Beispielfragen zur Orientierung, nicht Teil des Demo-Videos. Das Steuer-Paket umfasst 8 Regelwerke mit 1.626 Normen: AO, UStG, EStG, KStG, HGB §§ 238–263, GoBD (alle Randziffern, Fassung vom 14.07.2025), UStDV und EStDV.</p></div>
+</div></section>
+
+<section id="vergleich"><div class="wrap">
+<h2 class="center">Bisher vs. mit LEX-VEKTOR</h2>
+<div class="vs">
+<div class="col old"><h3><i class="fa-solid fa-book" aria-hidden="true"></i>Bisher</h3><ul><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>GoBD-Schreiben, AO und UStG durchblättern, oft 30–60 Minuten je Frage (Schätzung)</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Unsicher, ob die Fundstelle aktuell ist: Ältere Quellen nennen bei Rechnungen teils noch zehn Jahre Aufbewahrung</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Rückfrage beim Steuerbüro für jede Detailfrage</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span>Antwort wird nicht dokumentiert und beim nächsten Mal erneut gesucht</span></li></ul></div>
+<div class="col new"><h3><i class="fa-solid fa-bolt" aria-hidden="true"></i>Mit LEX-VEKTOR</h3><ul><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Frage so eintippen, wie sie im Alltag auftaucht</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Im Demo-Video lag die Antwort nach rund 14 Sekunden vor</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Kurzantwort, Rechtsgrundlagen, Ausnahmen und offene Punkte in fester Struktur</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Paragrafen und GoBD-Randziffern sind anklickbar und zeigen den Wortlaut</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Rückfragen an das Steuerbüro werden kürzer und gezielter</span></li></ul></div>
+</div>
+<p class="note center" style="margin-top:14px">Zeitangaben zur bisherigen Recherche sind Schätzungen. Die Antwortzeit stammt aus dem Demo-Lauf und kann je nach Frage abweichen.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap video">
+<div><div class="vbox"><video controls preload="metadata" playsinline poster="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD//gAQTGF2YzYxLjE5LjEwMAD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xACqAAEBAAIDAQEAAAAAAAAAAAAAAQYHBQQDAggBAQEBAQEBAAAAAAAAAAAAAAABAgMEBRABAAICAQIDBAYGBggGAgMBAAECAxEEEiEFEzEiQVEGYZGxMnEUclJCgSOhwsEVsnM0YkMzNbMkgtHDU6KSg3Qm4fHwk0QRAQACAQMCBQMCBgEFAQAAAAABAhEhEgMEMWEiE0FRcTIUgaEFkfCxQiNiweEzFfGC/8AAEQgCHAPAAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8A0KA6oAAAAAAAAAAAAAAAAAAAAAAKiqACigCCooACigCKIqgqKAAooAgqKAAqKAoAAoAKAoACKAooAgAooACoqgACgCKIqgqKAAqKAAqCigAACCAKAIIAAioigIAAggACKiKAAgACKiAAKgCAAKgCCAAIqA64Dg6AAAAAAAAAAAAAAAAAAAAAACoqgACgKgqKAAooAgqKoKgCgKKAIKigAKiiKoAAoAKAoACCoqgqKIAKKIoCoAoCiiKIKgooAKIqoKgCiKAAAAACAqAACAAIogAAiAAKICACAAAIqIAIKAIAIKAIIAAioDrgODoAAAAAAAAAAAAAAAAAAAAAAKgooAKAqCooACigCCoqgACgAKCoKgCgKCoogAooigoiqAAgACgKKAIKgooACoAoCooigKgCgKKIAogIogoogCiAKIIoAAgIAIAAACCgCCAAAIIAKgCAAAioKAiAAAiog64Di6AAAAAAAAAAAAAAAAAAAAAAACiiKAqKqAAKAAqKqCoKKACiKAqCigCKAAAqKAoKgCgAoCgAIKgCqgooAgqCigAKgCgKKICKAAqAKIKKIAogCiAKgIAAAgAAKICAAAgAAICAKICAAACCgCAgAAgACDrgOLoAAAAAAAAAAAAAAAAAAAAAAAAKiqAAigKCooCoKKAIoiqCoAoAKIqoKgCgKCoCKAoKgCqgCgKAAgqCiqgCiKIAKKIoAAKIAoiqAAAAKIAogCoAAAAICiCAAACAAAAiAAKICAAACCgCAgAAAgCAAK64Di2AAAAAAAAAAAAAAAAAAAAAAAAAKKAAqKqAAKACiKoKgqKACiKAqCigCKIoACoKgCgKCoAqoAoCgAIKgCiKoogCiKqCoAogCiAKIoKIAogCiAKIAAgKIAogCoAAICiCKAgKgIAAAIKAICAAAAgIAAAIivABybAAAAAAAAAAAAAAAAAAAAAAAAAAFQUUAFEVUFQBQFFEUQVBRQAURQFQVFABRFAAVBUAUBQVAFABRFUABAABUAURVBUAUQEUBQAQAFAAAAAAABAAUBBBUAUBAVAQAAABQEAAQEAAEBUBAAABEUAB4AOTYAAAAAAAAAAAAAAAAAAAAAAAAAAAAqKoAKigAKgCgKKIogqCigAoigKgooAgqAKAoACKIoACgqAKIoKIKKAAAAAIAAogCiCiiAKIoAICiAKIAoggAAAAACgAAgACIKgAAAAiAAAAKICAAAgCvEByaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFFEUBUBFAUFQBQFFEUQVBRQAURQAFFEAUARRAFAUFQEUQBQFFEAUQBVQBRBRRFAAAAAAEAAAAAAABQAAEBRAFQEAQBRAAAAQQVAAAFBBBUAAQAAFARB5AObQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAooigKgqKAAqAKACiKqCoAoiqCoAoigKgooiiCoAoigAKAAiiAKIqgAAACiAKIAoigAAAAAAAAAgKIAogAAAAACAoggAAACgIgqAACAqAKAiCoAAAPIBzaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAURVABRRFEFQBQAFQUUAQVBRRFAVAFAAVBRRARQAUQBRFUAAAAABFEAUQBRBRRAFEAUQBRAFEAUQQUQAAAAFAAAQFEEAAAQBUAUAQEAAABAAAQeYDDQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqCigAogqKACiAKAoogIoAKIKKIoCoAogCgAogoogIoigogCiAKIAogCiCiiKAAAAAAAIAoggogCiAKIAAgKIAogKAACCCiAAICiAACAIAACvgBhQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUFFEUBUBFEVQABRFAABRBUUABUAURVAABUAUQBQAAAFQUUQBRAFEAUAQAAAAAFBAFEAUQBUAAAABAEAVAAAAEAVAQAABAAAUBEAAHyAyoAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//Z" aria-describedby="vdesc" title="LEX-VEKTOR Demo: E-Rechnung richtig aufbewahren">
+<source src="../DEMO-VIDEOS/LEX-VEKTOR-Demo-steuer-erechnung.mp4" type="video/mp4">
+Ihr Browser kann dieses Video nicht abspielen. <a href="../DEMO-VIDEOS/LEX-VEKTOR-Demo-steuer-erechnung.mp4">Video herunterladen (MP4)</a>.
+</video></div></div>
+<div><span class="eyebrow"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Demo-Video · ca. 1 Min.</span>
+<h2>E-Rechnung richtig aufbewahren</h2>
+<p id="vdesc">Im Video wird gefragt, wie lange und in welcher Form ZUGFeRD-Rechnungen aufzubewahren sind. LEX-VEKTOR prüft 13 Normen aus UStG, AO und GoBD und antwortet nach rund 14 Sekunden mit 8 verlinkten Fundstellen.</p>
+<p class="note">Das Video zeigt einen echten Lauf, ohne Ton. Die wichtigsten Inhalte der Antwort stehen unten als Text.</p>
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Live-Demo im Erstgespräch</a>
+</div></div></section>
+
+<section id="antwort"><div class="wrap">
+<span class="eyebrow"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Was die Antwort enthält</span>
+<h2>Kurzantwort, Rechtsgrundlagen, Ausnahmen, offene Punkte</h2>
+<p class="lead">Drei Kernaussagen aus der Demo-Antwort, jeweils mit den Normen, auf die sie sich stützen:</p>
+<div class="facts"><div class="fact"><span class="norm">§ 14b Abs. 1 UStG · § 147 Abs. 3 AO</span><p>Rechnungen sind <strong>8 Jahre</strong> aufzubewahren. Die Frist beginnt mit dem Schluss des Kalenderjahres, in dem die Rechnung ausgestellt wurde.</p></div><div class="fact"><span class="norm">GoBD Rz. 119, 131, 133 · § 147 Abs. 2 AO</span><p>Elektronisch empfangene Rechnungen sind <strong>im empfangenen Format</strong> oder in einem unveränderbaren, maschinell auswertbaren Format aufzubewahren. Eine Umwandlung, etwa in ein reines PDF, ist nur zulässig, wenn die maschinelle Auswertbarkeit erhalten bleibt.</p></div><div class="fact"><span class="norm">GoBD Rz. 119, 131</span><p>Bei hybriden Rechnungen (PDF plus XML) kann der strukturierte XML-Teil genügen, aber <strong>nur, wenn das PDF keine zusätzlichen steuerrelevanten Informationen</strong> enthält, zum Beispiel Buchungsvermerke.</p></div></div>
+<div class="box" style="margin-top:22px"><p style="margin:0"><strong>Warum Aktualität zählt:</strong> In einem älteren Gesetzesindex, den wir zuvor genutzt hatten, stand bei § 14b UStG noch „zehn Jahre“. Deshalb wurden für LEX-VEKTOR alle Gesetze neu aus amtlichen Quellen geladen (Stand bis 30.11.2026). Offene Punkte benennt die Antwort ebenfalls, etwa, ob Ihr Ablagesystem die Unveränderbarkeit technisch sicherstellt.</p></div>
+<p class="note" style="margin-top:12px">Sinngemäße, gekürzte Wiedergabe aus der Demo-Antwort. Maßgeblich ist der verlinkte Gesetzeswortlaut.</p>
+</div></section>
+<section id="nutzen" class="alt"><div class="wrap">
+<span class="eyebrow"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Nutzen</span>
+<h2>Was das in Ihrem Alltag bedeuten kann</h2>
+<p class="lead">Angenommen, in Ihrer Buchhaltung fallen pro Woche zehn Fragen an, für die bisher jemand in AO, UStG oder GoBD suchen muss:</p>
+<div class="calc">
+<form class="form" id="calcform" onsubmit="return false" aria-label="Beispielrechnung anpassen">
+<div><label for="c-n">Rechercheintensive Fragen pro Woche</label><input id="c-n" type="number" min="0" step="1" value="10" inputmode="numeric"></div>
+<div><label for="c-m">Minuten Suche je Frage bisher</label><input id="c-m" type="number" min="0" step="5" value="30" inputmode="numeric"></div>
+<div><label for="c-k">Minuten je Frage mit LEX-VEKTOR inkl. Quellenprüfung</label><input id="c-k" type="number" min="0" step="1" value="5" inputmode="numeric"></div>
+<div><label for="c-r">Interner Stundensatz in €</label><input id="c-r" type="number" min="0" step="5" value="60" inputmode="numeric"></div>
+<p class="note" style="grid-column:1/-1;margin:0">Alle Werte sind Annahmen. Setzen Sie Ihre eigenen Zahlen ein.</p>
+</form>
+<div class="result" aria-live="polite">
+<span class="tag">Beispielrechnung · Schätzung</span>
+<div class="rows">
+<div><span>Suchzeit bisher (10 × 30 Min. × 60 €/Std.)</span><b id="o-gross">300 €</b></div>
+<div><span>Eingesparte Zeit pro Woche (nach Prüfzeit)</span><b id="o-h">–</b></div>
+<div><span>Hochgerechnet auf 45 Arbeitswochen</span><b id="o-year">–</b></div>
+</div>
+<p style="margin:0" class="muted">Eingesparte Arbeitszeit pro Woche:</p>
+<p class="big" id="o-eur">≈ 250 €</p>
+<p class="note" style="margin:0">Rechenbeispiel mit Annahmen, keine Garantie. Die bisherige Suchzeit ist eine Schätzung (30–60 Min. je nach Frage); die Antwortzeit im Demo-Video wurde gemessen. Laufende KI-Kosten pro Frage liegen nach unserer Schätzung im Cent-Bereich und sind hier nicht abgezogen.</p>
+</div></div></div></section>
+<section id="eigene-dokumente"><div class="wrap own">
+<div><span class="eyebrow"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Auch mit Ihren eigenen Dokumenten</span>
+<h2>Gesetz plus Ihre internen Regeln in einer Suche</h2>
+<p>Neben den Gesetzen zählen Ihre eigenen Vorgaben: Wie wird bei Ihnen kontiert, abgelegt, freigegeben? In einem Projekt binden wir diese Dokumente ein, damit die Antwort Gesetz und interne Regel gemeinsam zeigt, jeweils mit Fundstelle.</p>
+<div class="docs"><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Verfahrensdokumentation</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Kontierungsrichtlinien</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Reisekostenrichtlinie</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Bewirtungsregeln</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Arbeitsanweisungen der Buchhaltung</span><span class="chip"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Freigabeprozesse</span></div></div>
+<div class="box warn"><h3><i class="fa-solid fa-shield-halved" aria-hidden="true" style="color:var(--amber);margin-right:.4em"></i>Ehrlich zum Datenschutz</h3>
+<p>Die öffentliche Demo nutzt aktuell einen Vermittlungsserver in den USA und ist <strong>nicht für personenbezogene oder vertrauliche Daten</strong> gedacht.</p>
+<p style="margin:0">Für Kundenprojekte mit eigenen Dokumenten ist als Zielarchitektur ein Betrieb auf <strong>EU-Servern</strong> vorgesehen; Details stimmen wir vor Projektstart mit Ihnen ab.</p></div>
+</div></section>
+<section id="kontakt" class="alt"><div class="wrap">
+<h2 class="center">So kommen Sie zu Ihrer eigenen Steuer-Recherche</h2>
+<div class="steps">
+<div class="step"><h3>Erstgespräch</h3><p style="margin:0">Kostenlos und unverbindlich: Wir schauen, welche Fragen bei Ihnen regelmäßig anfallen und ob sich der Einsatz lohnt.</p></div>
+<div class="step"><h3>Umfang festlegen</h3><p style="margin:0">Welche Gesetze, welche internen Dokumente, wer nutzt es? Danach erhalten Sie ein Festpreis-Angebot.</p></div>
+<div class="step"><h3>Pilot mit Ihren Dokumenten</h3><p style="margin:0">Sie testen mit echten Fragen aus Ihrem Alltag und entscheiden dann über den weiteren Einsatz.</p></div>
+</div>
+<div class="cta" style="margin-top:36px">
+<h2>Lohnt sich das für Ihr Team?</h2>
+<p class="mx">Finden Sie es in einem kostenlosen Erstgespräch heraus, oder beantworten Sie vorab ein paar kurze Fragen.</p>
+<div class="ctas">
+<a class="btn btn-p" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Kostenloses Erstgespräch buchen</a>
+<a class="btn btn-s" href="../FUNNEL/index.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Kurz-Fragebogen ausfüllen</a>
+</div>
+<p class="note" style="margin:0">Recherchehilfe, ersetzt keine Rechts- oder Steuerberatung.</p>
+</div></div></section>
+<section id="faq"><div class="wrap mx faq"><h2 class="center">Häufige Fragen</h2>
+<details><summary>Was passiert mit unseren Daten?</summary><div><p>Gesetzestexte und Suchindex stecken in der Anwendung selbst, die Suche nach passenden Normen läuft lokal im Browser. An das Sprachmodell gehen nur Ihre Frage und eine begrenzte Auswahl gefundener Normtexte (höchstens 20 pro Anfrage). Ein eingebautes Datenfluss-Panel zeigt jeden ausgehenden Request mit Inhalt und Größe.</p><p><strong>Wichtig:</strong> Die hier gezeigte Demo läuft derzeit über einen Vermittlungsserver in den USA. Geben Sie dort deshalb keine personenbezogenen oder vertraulichen Daten ein. Für Kundenprojekte ist als Zielarchitektur ein Betrieb auf Servern in der EU vorgesehen; die konkrete Konfiguration für Ihre Daten legen wir im Projekt gemeinsam mit Ihnen bzw. Ihrem Datenschutzbeauftragten fest.</p></div></details>
+<details><summary>Was kostet das?</summary><div><p>Das Erstgespräch ist kostenlos und unverbindlich. Für ein Projekt mit Ihren eigenen Dokumenten erhalten Sie anschließend ein Festpreis-Angebot, das sich nach Umfang und Dokumentenmenge richtet. Die laufenden KI-Kosten pro Frage liegen nach unserer Schätzung im Cent-Bereich, abhängig vom gewählten Modell.</p></div></details>
+<details><summary>Wie genau sind die Antworten?</summary><div><p>Die Antwort stützt sich auf die gefundenen Normtexte, jedes Zitat ist verlinkt und zeigt den Wortlaut. Trotzdem kann ein Sprachmodell eine Norm falsch einordnen oder etwas übersehen; das haben wir in eigenen Tests auch beobachtet. Prüfen Sie deshalb vor jeder Entscheidung die verlinkte Fundstelle, besonders bei Fristen, Stichtagen und Übergangsregeln. Kommentarliteratur und Rechtsprechung sind in den gezeigten Paketen nicht enthalten.</p><p>Gesetzesstand der Demo: amtliche Quellen bis 30.11.2026.</p></div></details>
+<details><summary>Ersetzt LEX-VEKTOR die Rechts- oder Steuerberatung?</summary><div><p>Nein. LEX-VEKTOR ist eine <strong>Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung</strong>. Es hilft Ihnen, die einschlägige Norm schneller zu finden und Fragen an Ihr Steuerbüro gezielter zu stellen. Die verbindliche Einschätzung im Einzelfall bleibt bei den dafür zugelassenen Berufen.</p></div></details>
+<details><summary>Können wir eigene Dokumente einbinden?</summary><div><p>Ja, das ist der eigentliche Projektkern: Ihre internen Regelungen werden zusammen mit den Gesetzen durchsuchbar. Welche Formate und Ablageorte sinnvoll sind, klären wir im Erstgespräch.</p></div></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><p class="brand" style="margin:0 0 .6em">LEX<span>-</span>VEKTOR</p>
+<p>Ein Angebot der Domvs Avrea O.P.N GmbH, Düsseldorf.</p>
+<p>LEX-VEKTOR ist eine Recherchehilfe und ersetzt keine Rechts- oder Steuerberatung im Einzelfall.</p>
+<p class="muted">Alle Zeit- und Kostenangaben auf dieser Seite sind Schätzungen bzw. Beispielrechnungen, sofern nicht als gemessen gekennzeichnet.</p></div>
+<div><h3>Anwendungsfälle</h3><ul>
+<li><a href="hr.html">HR &amp; Arbeitsrecht</a></li><li><a href="steuer.html">Buchhaltung &amp; Steuer</a></li><li><a href="ki-compliance.html">KI-Compliance</a></li><li><a href="index.html">Übersicht</a></li></ul></div>
+<div><h3>Rechtliches &amp; Kontakt</h3><ul>
+<!-- TODO: Impressum-/Datenschutz-URL vor Go-live verifizieren -->
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Impressum</a></li>
+<li><a href="https://domusaurea.replit.app" target="_blank" rel="noopener">Datenschutz</a></li>
+<li><a href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Kostenloses Erstgespräch buchen</a></li>
+<li><a href="../FUNNEL/index.html">Kurz-Fragebogen</a></li></ul>
+<p style="margin-top:1em">© 2026 Domvs Avrea O.P.N GmbH</p></div>
+</div></footer>
+<script>
+(function(){
+  var f=document.getElementById('calcform'); if(!f) return;
+  var nf=new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
+  var nf1=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+  function v(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(x)&&x>=0?x:0;}
+  function upd(){
+    var n=v('c-n'),m=v('c-m'),k=v('c-k'),r=v('c-r');
+    var saveMin=Math.max(0,n*(m-k)), h=saveMin/60, eur=h*r;
+    document.getElementById('o-gross').textContent=nf.format(n*m/60*r)+' €';
+    document.getElementById('o-h').textContent=nf1.format(h)+' Std.';
+    document.getElementById('o-eur').textContent='≈ '+nf.format(eur)+' €';
+    document.getElementById('o-year').textContent='≈ '+nf.format(eur*45)+' €';
+  }
+  f.addEventListener('input',upd); upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurzer Fragebogen &amp; Terminbuchung | Domvs Avrea KI-Recherche</title>
+<meta name="description" content="2-Minuten-Fragebogen: Passt ein KI-Rechercheagent zu Ihrem Team? Danach direkt einen Termin für das kostenlose Erstgespräch wählen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050510">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+@font-face{font-family:"Orbitron";src:local("Orbitron"),local("Orbitron Bold");font-display:swap}
+@font-face{font-family:"Inter";src:local("Inter"),local("Inter Regular");font-display:swap}
+:root{
+  --bg:#050510;--bg2:#0a0a1a;--card:#0e1328;--card2:#111a33;
+  --blue:#3b82f6;--blue2:#60a5fa;--blue-btn:#2563eb;--em:#10b981;--em2:#34d399;
+  --tx:#f1f5f9;--tx2:#cbd5e1;--mut:#94a3b8;--line:rgba(96,165,250,.2);--warn:#fbbf24;--err:#fca5a5;
+  --r:14px;
+  --fh:"Orbitron","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fb:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--fb);font-size:17px;line-height:1.6;color:var(--tx2);background:linear-gradient(180deg,var(--bg2),var(--bg) 40%);-webkit-font-smoothing:antialiased}
+a{color:var(--blue2)}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:var(--fh);color:var(--tx);line-height:1.25;letter-spacing:.02em;margin:0 0 .5em}
+h1{font-size:clamp(1.45rem,4.6vw,2.2rem)}
+p{margin:0 0 1em}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px;top:0;background:var(--blue-btn);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+.top{border-bottom:1px solid var(--line);background:rgba(5,5,16,.9)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px}
+.brand{font-family:var(--fh);font-weight:800;color:var(--tx);text-decoration:none;font-size:.92rem;letter-spacing:.08em;display:flex;gap:10px;align-items:center}
+.brand i{color:var(--em)}
+.back{font-size:.9rem;color:var(--tx2)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:.8em}
+.intro{padding:40px 0 18px}
+.muted{color:var(--mut);font-size:.92rem}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none;font-size:.85rem}
+.steps li{padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.steps li.on{border-color:rgba(16,185,129,.55);color:var(--em2);background:rgba(16,185,129,.1)}
+.progress{height:6px;border-radius:6px;background:rgba(148,163,184,.18);margin:22px 0 8px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--em));transition:width .25s}
+form{padding-bottom:60px}
+fieldset{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 18px 8px;margin:0 0 16px;min-width:0}
+legend{font-family:var(--fh);font-weight:700;color:var(--tx);font-size:1rem;padding:0 6px;letter-spacing:.02em}
+.q{margin-bottom:16px}
+.q > .lbl,label.lbl{display:block;color:var(--tx);font-weight:600;margin-bottom:8px}
+.req{color:var(--em2)}
+.hint{display:block;font-size:.85rem;color:var(--mut);font-weight:400;margin-top:2px}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:#070b1c;border:1px solid rgba(148,163,184,.35);border-radius:10px;padding:12px 13px;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--blue2) 50%),linear-gradient(135deg,var(--blue2) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus,textarea:focus{border-color:var(--blue2);outline:none;box-shadow:0 0 0 3px rgba(96,165,250,.3)}
+.opts{display:grid;gap:8px}
+@media(min-width:600px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid rgba(148,163,184,.25);border-radius:10px;cursor:pointer;background:#0a1024;min-height:46px}
+.opt:hover{border-color:var(--blue2)}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--em);flex:none}
+.opt:has(input:checked){border-color:rgba(16,185,129,.6);background:rgba(16,185,129,.08);color:var(--tx)}
+.row2{display:grid;gap:14px}
+@media(min-width:600px){.row2{grid-template-columns:1fr 1fr}}
+.err{display:none;color:var(--err);font-size:.88rem;margin-top:6px}
+.invalid .err{display:block}
+.invalid input[type=text],.invalid input[type=email],.invalid select{border-color:var(--err)}
+.box{border-radius:12px;padding:13px 15px;font-size:.92rem;margin:4px 0 14px}
+.box.info{background:rgba(59,130,246,.08);border:1px solid var(--line)}
+.box.warn{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.4);color:#fde68a}
+.box.ok{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.45);color:#a7f3d0}
+.box i{margin-right:6px}
+[hidden]{display:none!important}
+.consent{display:flex;gap:12px;align-items:flex-start}
+.consent input{width:20px;height:20px;margin-top:3px;accent-color:var(--em);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;border-radius:10px;padding:15px 24px;border:0;cursor:pointer;min-height:52px;width:100%;background:var(--blue-btn);color:#fff;box-shadow:0 0 24px rgba(59,130,246,.35)}
+.btn:hover{background:#1d4ed8}
+.btn[disabled]{background:#334155;color:#cbd5e1;box-shadow:none;cursor:not-allowed}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.86rem;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;max-width:1120px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--tx2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Zum Fragebogen springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> DOMVS AVREA</a>
+    <a class="back" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Zurück</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <span class="eyebrow">Kostenloses Erstgespräch</span>
+    <h1>Passt ein KI-Rechercheagent zu Ihrem Team?</h1>
+    <p>9 kurze Fragen, ca. 2 Minuten. So kann ich mich auf das Gespräch vorbereiten und wir nutzen die Zeit für Ihre echten Fragen.</p>
+    <ol class="steps" aria-label="Ablauf">
+      <li class="on">1. Fragebogen</li>
+      <li>2. Termin wählen (Calendly)</li>
+      <li>3. Bestätigung</li>
+    </ol>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <p class="muted" id="progress-txt" aria-live="polite">0 von 9 Fragen beantwortet</p>
+  </div>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Ihr Unternehmen</legend>
+      <div class="q" data-q="size" data-required>
+        <span class="lbl" id="l-size">1. Wie viele Mitarbeitende hat Ihr Unternehmen? <span class="req" aria-hidden="true">*</span></span>
+        <div class="opts two" role="radiogroup" aria-labelledby="l-size" aria-required="true">
+          <label class="opt"><input type="radio" name="size" value="unter 10"> unter 10</label>
+          <label class="opt"><input type="radio" name="size" value="10–49"> 10–49</label>
+          <label class="opt"><input type="radio" name="size" value="50–99"> 50–99</label>
+          <label class="opt"><input type="radio" name="size" value="100–250"> 100–250</label>
+          <label class="opt"><input type="radio" name="size" value="über 250"> über 250</label>
+        </div>
+        <div class="err" role="alert">Bitte wählen Sie eine Größe.</div>
+        <div class="box warn" id="size-note" hidden><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Das Angebot ist auf Unternehmen mit 10–250 Mitarbeitenden ausgelegt. Sie können trotzdem gern einen Termin buchen; wir klären dann, ob es passt.</div>
+      </div>
+
+      <div class="q" data-q="industry" data-required>
+        <label class="lbl" for="industry">2. Branche <span class="req" aria-hidden="true">*</span></label>
+        <select id="industry" name="industry" required>
+          <option value="">Bitte wählen …</option>
+          <option>Industrie / Produktion</option>
+          <option>Handwerk / Bau</option>
+          <option>Handel / E-Commerce</option>
+          <option>Logistik / Transport</option>
+          <option>IT / Software</option>
+          <option>Gesundheit / Pflege</option>
+          <option>Sozialwirtschaft / kirchlicher oder freier Träger</option>
+          <option>Finanzen / Versicherung</option>
+          <option>Immobilien / Verwaltung</option>
+          <option>Verband / öffentliche Einrichtung</option>
+          <option value="coach">Coaching / Unternehmensberatung / Marketing- oder Vertriebsagentur</option>
+          <option>Sonstige</option>
+        </select>
+        <div class="err" role="alert">Bitte wählen Sie eine Branche.</div>
+        <div class="box warn" id="coach-note" hidden role="status"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Für Coaching-, Beratungs- und Agenturunternehmen bieten wir derzeit leider keine Projekte an. Danke für Ihr Interesse!</div>
+      </div>
+
+      <div class="q" data-q="role" data-required>
+        <label class="lbl" for="role">3. Ihre Rolle <span class="req" aria-hidden="true">*</span></label>
+        <select id="role" name="role" required>
+          <option value="">Bitte wählen …</option>
+          <option>Geschäftsführung / Inhaber:in</option>
+          <option>HR / Personal</option>
+          <option>Finanzen / Buchhaltung / Lohn</option>
+          <option>Compliance / Recht / Datenschutz</option>
+          <option>Qualitätsmanagement</option>
+          <option>IT / Digitalisierung</option>
+          <option>Sonstige</option>
+        </select>
+        <div class="err" role="alert">Bitte wählen Sie Ihre Rolle.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ihr Bedarf</legend>
+      <div class="q" data-q="pain" data-required>
+        <span class="lbl" id="l-pain">4. Wo kostet die Suche nach Antworten am meisten Zeit? <span class="req" aria-hidden="true">*</span><span class="hint">Mehrfachauswahl möglich</span></span>
+        <div class="opts two" role="group" aria-labelledby="l-pain">
+          <label class="opt"><input type="checkbox" name="pain" value="Arbeitsrecht / HR-Fragen"> Arbeitsrecht / HR-Fragen</label>
+          <label class="opt"><input type="checkbox" name="pain" value="Steuer / Buchhaltung (z. B. E-Rechnung, GoBD)"> Steuer / Buchhaltung (z. B. E-Rechnung, GoBD)</label>
+          <label class="opt"><input type="checkbox" name="pain" value="Datenschutz / DSGVO"> Datenschutz / DSGVO</label>
+          <label class="opt"><input type="checkbox" name="pain" value="KI-Einsatz / AI Act"> KI-Einsatz / AI Act</label>
+          <label class="opt"><input type="checkbox" name="pain" value="Interne Richtlinien und Handbücher finden"> Interne Richtlinien und Handbücher finden</label>
+          <label class="opt"><input type="checkbox" name="pain" value="Wissen hängt an Einzelpersonen"> Wissen hängt an Einzelpersonen</label>
+        </div>
+        <div class="err" role="alert">Bitte wählen Sie mindestens einen Punkt.</div>
+      </div>
+
+      <div class="q" data-q="docs" data-required>
+        <span class="lbl" id="l-docs">5. Welche Dokumente soll der Agent durchsuchen? <span class="req" aria-hidden="true">*</span><span class="hint">Mehrfachauswahl möglich</span></span>
+        <div class="opts two" role="group" aria-labelledby="l-docs">
+          <label class="opt"><input type="checkbox" name="docs" value="Gesetze / Verordnungen"> Gesetze / Verordnungen</label>
+          <label class="opt"><input type="checkbox" name="docs" value="Handbücher / Richtlinien"> Handbücher / Richtlinien</label>
+          <label class="opt"><input type="checkbox" name="docs" value="Betriebsvereinbarungen / Tarifverträge"> Betriebsvereinbarungen / Tarifverträge</label>
+          <label class="opt"><input type="checkbox" name="docs" value="Verträge / Vorlagen"> Verträge / Vorlagen</label>
+          <label class="opt"><input type="checkbox" name="docs" value="Prozess- / QM-Dokumente"> Prozess- / QM-Dokumente</label>
+          <label class="opt"><input type="checkbox" name="docs" value="Noch unklar"> Noch unklar</label>
+        </div>
+        <div class="err" role="alert">Bitte wählen Sie mindestens einen Punkt.</div>
+      </div>
+
+      <div class="q" data-q="tools" data-required>
+        <span class="lbl" id="l-tools">6. Wie recherchieren Sie heute? <span class="req" aria-hidden="true">*</span><span class="hint">Mehrfachauswahl möglich</span></span>
+        <div class="opts two" role="group" aria-labelledby="l-tools">
+          <label class="opt"><input type="checkbox" name="tools" value="Websuche"> Websuche (Google o. ä.)</label>
+          <label class="opt"><input type="checkbox" name="tools" value="Allgemeiner KI-Chat"> Allgemeiner KI-Chat (z. B. ChatGPT)</label>
+          <label class="opt"><input type="checkbox" name="tools" value="Fachdatenbank"> Fachdatenbank / Fachportal</label>
+          <label class="opt"><input type="checkbox" name="tools" value="Intranet / Wiki / SharePoint"> Intranet / Wiki / SharePoint</label>
+          <label class="opt"><input type="checkbox" name="tools" value="Kanzlei / Steuerberatung fragen"> Kanzlei / Steuerberatung fragen</label>
+          <label class="opt"><input type="checkbox" name="tools" value="Kollegen fragen"> Kolleginnen und Kollegen fragen</label>
+        </div>
+        <div class="err" role="alert">Bitte wählen Sie mindestens einen Punkt.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Rahmen</legend>
+      <div class="q" data-q="timeline" data-required>
+        <span class="lbl" id="l-time">7. Wann möchten Sie starten? <span class="req" aria-hidden="true">*</span></span>
+        <div class="opts two" role="radiogroup" aria-labelledby="l-time">
+          <label class="opt"><input type="radio" name="timeline" value="sofort / innerhalb 4 Wochen"> sofort / innerhalb 4 Wochen</label>
+          <label class="opt"><input type="radio" name="timeline" value="in 1–3 Monaten"> in 1–3 Monaten</label>
+          <label class="opt"><input type="radio" name="timeline" value="in 3–6 Monaten"> in 3–6 Monaten</label>
+          <label class="opt"><input type="radio" name="timeline" value="erst informieren"> erst einmal informieren</label>
+        </div>
+        <div class="err" role="alert">Bitte wählen Sie einen Zeitrahmen.</div>
+      </div>
+
+      <div class="q" data-q="budget" data-required>
+        <span class="lbl" id="l-budget">8. Welcher Budgetrahmen ist realistisch? <span class="req" aria-hidden="true">*</span><span class="hint">Netto, nur zur Orientierung. Readiness-Check 490–990 €, Projekt ab 3.000 € (Richtwerte).</span></span>
+        <div class="opts two" role="radiogroup" aria-labelledby="l-budget">
+          <label class="opt"><input type="radio" name="budget" value="bis 1.000 €"> bis 1.000 €</label>
+          <label class="opt"><input type="radio" name="budget" value="1.000–3.000 €"> 1.000–3.000 €</label>
+          <label class="opt"><input type="radio" name="budget" value="3.000–8.000 €"> 3.000–8.000 €</label>
+          <label class="opt"><input type="radio" name="budget" value="über 8.000 €"> über 8.000 €</label>
+          <label class="opt"><input type="radio" name="budget" value="noch offen"> noch offen</label>
+        </div>
+        <div class="err" role="alert">Bitte wählen Sie einen Rahmen.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>9. Kontakt</legend>
+      <div class="row2">
+        <div class="q" data-q="name" data-required>
+          <label class="lbl" for="name">Vor- und Nachname <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
+          <div class="err" role="alert">Bitte geben Sie Ihren Namen an.</div>
+        </div>
+        <div class="q" data-q="email" data-required>
+          <label class="lbl" for="email">Geschäftliche E-Mail <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required maxlength="120" inputmode="email">
+          <div class="err" role="alert">Bitte geben Sie eine gültige E-Mail-Adresse an.</div>
+        </div>
+      </div>
+      <div class="q">
+        <label class="lbl" for="company">Unternehmen <span class="hint" style="display:inline">(optional)</span></label>
+        <input type="text" id="company" name="company" autocomplete="organization" maxlength="100">
+      </div>
+      <div class="q">
+        <label class="lbl" for="note">Eine typische Frage, die Ihr Team oft recherchiert <span class="hint" style="display:inline">(optional, bitte ohne personenbezogene Daten)</span></label>
+        <textarea id="note" name="note" maxlength="300" placeholder="z. B. Wie lange müssen wir Bewerbungsunterlagen aufbewahren?"></textarea>
+      </div>
+    </fieldset>
+
+    <div class="box info" role="note">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <strong style="color:var(--tx)">Was mit Ihren Angaben passiert:</strong> Diese Seite speichert und versendet nichts. Beim Klick auf „Weiter zur Terminwahl“ werden Sie zum Buchungskalender von Calendly (Calendly LLC, USA) weitergeleitet. Name, E-Mail und eine Zusammenfassung Ihrer Antworten werden dabei als Teil der Link-Adresse an das Buchungsformular übergeben und dort vorausgefüllt. Gespeichert werden sie erst, wenn Sie den Termin bei Calendly bestätigen.
+    </div>
+
+    <div class="q" data-q="consent" data-required>
+      <label class="consent">
+        <input type="checkbox" id="consent" name="consent" required>
+        <span>Ich habe die <a href="https://domusaurea.replit.app/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Terminvereinbarung an Calendly übergeben und von der Domvs Avrea O.P.N GmbH zur Vorbereitung des Gesprächs genutzt werden. Die Einwilligung kann ich jederzeit widerrufen. <span class="req" aria-hidden="true">*</span></span>
+      </label>
+      <div class="err" role="alert">Bitte bestätigen Sie die Einwilligung.</div>
+    </div>
+
+    <div class="box warn" id="form-error" hidden role="alert" tabindex="-1"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Bitte füllen Sie die markierten Felder aus.</div>
+    <div class="box ok" id="redirecting" hidden role="status"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Sie werden zu Calendly weitergeleitet … Falls nichts passiert: <a id="cal-link" href="#">hier klicken, um den Termin zu wählen</a>.</div>
+
+    <button class="btn" type="submit" id="submit"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Weiter zur Terminwahl</button>
+    <p class="muted" style="margin-top:10px;text-align:center">Kostenlos und unverbindlich. Pflichtfelder sind mit <span class="req">*</span> markiert.</p>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Domvs Avrea O.P.N GmbH, Düsseldorf · Ansprechpartner: Daniel Gereci</div>
+    <nav aria-label="Rechtliches">
+      <a href="https://domusaurea.replit.app/impressum" rel="noopener">Impressum</a>
+      <a href="https://domusaurea.replit.app/datenschutz" rel="noopener">Datenschutz</a>
+      <a href="https://domusaurea.replit.app/agb" rel="noopener">AGB</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // Kein Backend: Es wird nichts gespeichert oder versendet. Die Angaben gehen nur als URL-Parameter an Calendly.
+  var CALENDLY = 'https://calendly.com/domusaureaopn/free-ai-consultation';
+  var form = document.getElementById('form');
+  var qs = Array.prototype.slice.call(form.querySelectorAll('.q[data-required]')).filter(function (q) { return q.dataset.q !== 'consent'; });
+  var industry = document.getElementById('industry');
+  var submitBtn = document.getElementById('submit');
+
+  function checkedValues(name) {
+    return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; });
+  }
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  function isAnswered(key) {
+    switch (key) {
+      case 'size': case 'timeline': case 'budget': case 'pain': case 'docs': case 'tools':
+        return checkedValues(key).length > 0;
+      case 'industry': return !!industry.value;
+      case 'role': return !!val('role');
+      case 'name': return val('name').length >= 2;
+      case 'email': return emailOk(val('email'));
+      case 'consent': return document.getElementById('consent').checked;
+    }
+    return true;
+  }
+
+  function updateProgress() {
+    // 9 Fragen: 8 Einzelfragen + Kontakt (Name und E-Mail)
+    var keys = ['size', 'industry', 'role', 'pain', 'docs', 'tools', 'timeline', 'budget'];
+    var n = keys.filter(isAnswered).length + (isAnswered('name') && isAnswered('email') ? 1 : 0);
+    document.getElementById('bar').style.width = (n / 9 * 100) + '%';
+    document.getElementById('progress-txt').textContent = n + ' von 9 Fragen beantwortet';
+  }
+
+  form.addEventListener('change', function (e) {
+    var q = e.target.closest('.q');
+    if (q && q.dataset.q && isAnswered(q.dataset.q)) q.classList.remove('invalid');
+    if (e.target.name === 'size') {
+      document.getElementById('size-note').hidden = !(e.target.value === 'unter 10' || e.target.value === 'über 250');
+    }
+    if (e.target === industry) {
+      var coach = industry.value === 'coach';
+      document.getElementById('coach-note').hidden = !coach;
+      submitBtn.disabled = coach;
+    }
+    updateProgress();
+  });
+  form.addEventListener('input', updateProgress);
+
+  // UTM-Parameter der Anzeige an Calendly durchreichen (ohne Cookies)
+  function utmParams() {
+    var out = [];
+    var src = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+      var v = src.get(k); if (v) out.push([k, v.slice(0, 100)]);
+    });
+    return out;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (industry.value === 'coach') return;
+    var firstBad = null;
+    qs.concat([form.querySelector('.q[data-q="consent"]')]).forEach(function (q) {
+      var ok = isAnswered(q.dataset.q);
+      q.classList.toggle('invalid', !ok);
+      if (!ok && !firstBad) firstBad = q;
+    });
+    var errBox = document.getElementById('form-error');
+    if (firstBad) {
+      errBox.hidden = false;
+      firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var f = firstBad.querySelector('input,select,textarea'); if (f) f.focus({ preventScroll: true });
+      return;
+    }
+    errBox.hidden = true;
+
+    var summary = [
+      'Größe: ' + checkedValues('size')[0],
+      'Branche: ' + industry.options[industry.selectedIndex].text,
+      'Rolle: ' + val('role'),
+      'Zeitfresser: ' + checkedValues('pain').join(', '),
+      'Dokumente: ' + checkedValues('docs').join(', '),
+      'Heute: ' + checkedValues('tools').join(', '),
+      'Start: ' + checkedValues('timeline')[0],
+      'Budget: ' + checkedValues('budget')[0]
+    ];
+    if (val('company')) summary.push('Firma: ' + val('company'));
+    if (val('note')) summary.push('Typische Frage: ' + val('note').slice(0, 300));
+
+    var p = new URLSearchParams();
+    p.set('name', val('name'));
+    p.set('email', val('email'));
+    // a1 = erste Zusatzfrage im Calendly-Event (dort als mehrzeiliges Textfeld anlegen, siehe README)
+    p.set('a1', summary.join(' | '));
+    utmParams().forEach(function (kv) { p.set(kv[0], kv[1]); });
+    var url = CALENDLY + '?' + p.toString();
+
+    document.getElementById('cal-link').href = url;
+    document.getElementById('redirecting').hidden = false;
+    submitBtn.disabled = true;
+    window.location.assign(url);
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
